@@ -107,7 +107,6 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-header-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-    .top-title-row { display: flex; align-items: center; gap: 6px; }
     .top-title { font-weight: 800; font-size: 15px; color: #0f172a; line-height: 1.2; white-space: nowrap; }
     .kelas-pill {
       display: inline-block; width: fit-content;
@@ -234,7 +233,7 @@
       padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    /* Page Banner Header (Untuk Tab Materi, Kuis, Tugas, Nilai) */
+    /* Page Banner Header */
     .page-banner {
       background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
       border: 1px solid #dbeafe; border-radius: 20px; padding: 18px 20px;
@@ -259,7 +258,7 @@
     }
     .materi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
     .video-embed-box {
-      position: relative; width: 100%; padding-top: 56.25%; /* Rasio 16:9 */
+      position: relative; width: 100%; padding-top: 56.25%;
       background: #0f172a; overflow: hidden;
     }
     .video-embed-box iframe {
@@ -596,7 +595,7 @@
               <div class="page-banner-icon" style="background:linear-gradient(135deg,#10b981,#059669);">📅</div>
               <div>
                 <h1 class="page-title">Absensi Kehadiran</h1>
-                <p class="page-sub">Catat kehadiran pada hari jadwal pelajaran Informatika berlangsung</p>
+                <p class="page-sub">Pantau riwayat kehadiran atau konfirmasi hadir pada jadwal pelajaran</p>
               </div>
             </div>
             <button onclick="absenHadirSekarang()" id="btnAbsenTab" class="btn-primary">✅ Hadir Hari Ini</button>
@@ -616,7 +615,7 @@
           </div>
         </section>
 
-        <!-- 3. TAB MATERI PEMBELAJARAN (DENGAN PEMUTAR VIDEO LANGSUNG) -->
+        <!-- 3. TAB MATERI PEMBELAJARAN -->
         <section id="tab-materi" class="section-stack hidden">
           <div class="page-banner">
             <div style="display:flex;align-items:center;gap:14px;">
@@ -817,8 +816,8 @@
       {
         icon: '📅',
         judul: 'Langkah 1: Absensi Kehadiran',
-        deskripsi: 'Setiap kali pelajaran Informatika dimulai, hal pertama yang harus dilakukan adalah mencatat kehadiran dengan menekan tombol hijau <strong>"✅ Klik Hadir Hari Ini"</strong> di halaman Dashboard atau menu <strong>Absensi</strong>.',
-        tips: 'Absensi cukup dilakukan 1 kali per hari pelajaran. Status kehadiranmu otomatis tercatat di akun Guru.',
+        deskripsi: 'Setiap kali pelajaran Informatika dimulai, kehadiran dicatat oleh Guru atau dikonfirmasi saat jadwal berlangsung.',
+        tips: 'Status kehadiranmu (Hadir, Sakit, Izin, Dispen, Alpa) otomatis tercatat di riwayat absensi.',
         tabTarget: 'absensi'
       },
       {
@@ -964,7 +963,7 @@
       const tugasList = (db.tugas || []).filter(filterTarget);
       const kuisList = (db.kuis || []).filter(filterTarget);
 
-      const hadirCount = myAbsen.filter(a => a.status === 'Hadir').length;
+      const hadirCount = myAbsen.filter(a => a.status === 'Hadir' || a.status === 'Dispen').length;
       document.getElementById('statHadir').textContent = `${hadirCount} Hari`;
       document.getElementById('statMateri').textContent = materiList.length;
       document.getElementById('statTugas').textContent = tugasList.length;
@@ -1015,13 +1014,11 @@
       const url = String(rawUrl || '').trim();
       if (!url) return null;
 
-      // Pola YouTube (watch?v=, youtu.be/, embed/, shorts/)
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch && ytMatch[1]) {
         return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
       }
 
-      // Pola Google Drive File (/file/d/ID/view)
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
         return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
@@ -1031,14 +1028,22 @@
     }
 
     // --- ABSENSI ---
+    function badgeStatusAbsen(status) {
+      if (status === 'Hadir') return '<span class="badge badge-green">Hadir</span>';
+      if (status === 'Dispen') return '<span class="badge badge-purple">Dispen</span>';
+      if (status === 'Izin') return '<span class="badge badge-blue">Izin</span>';
+      if (status === 'Sakit') return '<span class="badge badge-amber">Sakit</span>';
+      return `<span class="badge badge-rose">${status}</span>`;
+    }
+
     function renderAbsensiSiswa(myAbsen) {
       const today = new Date().toISOString().split('T')[0];
       const sudahAbsenHariIni = myAbsen.some(a => a.tanggal === today);
       if (sudahAbsenHariIni) {
         const b1 = document.getElementById('btnAbsenCepat');
         const b2 = document.getElementById('btnAbsenTab');
-        b1.innerHTML = '<span>✔️</span> <span>Sudah Absen Hari Ini</span>';
-        b2.textContent = '✔️ Sudah Absen Hari Ini';
+        b1.innerHTML = '<span>✔️</span> <span>Sudah Tercatat Hari Ini</span>';
+        b2.textContent = '✔️ Sudah Tercatat Hari Ini';
         b1.disabled = true; b2.disabled = true;
       }
 
@@ -1047,11 +1052,11 @@
         <tr>
           <td style="color:#64748b;">${idx + 1}</td>
           <td style="font-weight:600;">${a.tanggal}</td>
-          <td><span class="badge badge-green">${a.status}</span></td>
+          <td>${badgeStatusAbsen(a.status)}</td>
         </tr>
       `).join('') || '<tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;">Belum ada riwayat absensi.</td></tr>';
 
-      const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+      const counts = { Hadir: 0, Izin: 0, Sakit: 0, Dispen: 0, Alpa: 0 };
       myAbsen.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
 
       if (typeof Chart !== 'undefined') {
@@ -1060,10 +1065,10 @@
         window.chartSiswa = new Chart(ctx, {
           type: 'bar',
           data: {
-            labels: ['Hadir', 'Izin', 'Sakit', 'Alpa'],
+            labels: ['Hadir', 'Izin', 'Sakit', 'Dispen', 'Alpa'],
             datasets: [{
-              data: [counts.Hadir, counts.Izin, counts.Sakit, counts.Alpa],
-              backgroundColor: ['#10b981', '#2563eb', '#f59e0b', '#ef4444'],
+              data: [counts.Hadir, counts.Izin, counts.Sakit, counts.Dispen, counts.Alpa],
+              backgroundColor: ['#10b981', '#2563eb', '#f59e0b', '#8b5cf6', '#ef4444'],
               borderRadius: 8
             }]
           },
@@ -1079,7 +1084,7 @@
       await refreshAllData();
     }
 
-    // --- MATERI PEMBELAJARAN (EMBED VIDEO LANGSUNG + KARTU ELEGAN) ---
+    // --- MATERI PEMBELAJARAN ---
     function renderMateriSiswa(list) {
       const rev = list.slice().reverse();
       document.getElementById('dashMateriList').innerHTML = rev.slice(0, 3).map(m => `
