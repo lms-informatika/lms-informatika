@@ -1,10 +1,10 @@
 // =======================================================
 // KONFIGURASI BACKEND GOOGLE SHEETS & GOOGLE DRIVE
-// LMS Informatika - SMP Negeri 1 Sukaresmi
+// Portal Informatika
 // =======================================================
 const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxQhFkBFk0L7jrwoJ8c9FbcCKaBVoxWncVYVVe6TvHE02GYC6zNLmBCk-L37XCbA1YNlg/exec';
 
-// Pemanggil JSONP internal dengan fallback bila action khusus belum terdaftar di Code.gs
+// Pemanggil JSONP internal untuk aksi baca/tulis standar
 function callGASRaw(action, payload = {}) {
   return new Promise((resolve, reject) => {
     const callbackName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -22,7 +22,7 @@ function callGASRaw(action, payload = {}) {
         cleanup();
         reject(new Error('Koneksi ke server Google Apps Script melebihi batas waktu.'));
       }
-    }, 20000);
+    }, 25000);
 
     window[callbackName] = function (result) {
       if (settled) return;
@@ -50,61 +50,65 @@ function callGASRaw(action, payload = {}) {
 async function callGAS(action, payload = {}) {
   // 1. Upload file ke Google Drive menggunakan POST
   if (action === 'upload_file') {
+    const rawBase64 = payload.base64Data || payload.data || '';
+    if (!rawBase64) {
+      throw new Error('Data file tidak terbaca (kosong). Silakan pilih ulang file.');
+    }
+
+    const fileName = payload.fileName || payload.name || 'tugas_siswa';
+    const mimeType = payload.mimeType || payload.type || 'application/octet-stream';
+
+    const normalizedPayload = {
+      fileName,
+      name: fileName,
+      mimeType,
+      type: mimeType,
+      base64Data: rawBase64,
+      data: rawBase64
+    };
+
     const res = await fetch(GAS_WEBAPP_URL, {
       method: 'POST',
       redirect: 'follow',
-      body: JSON.stringify({ action, payload })
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'upload_file',
+        payload: normalizedPayload,
+        data: normalizedPayload,
+        fileName,
+        mimeType,
+        base64Data: rawBase64
+      })
     });
-    const result = await res.json();
+
+    const text = await res.text();
+    let result = {};
+    try {
+      result = JSON.parse(text);
+    } catch (_) {
+      throw new Error('Respons server tidak valid saat mengunggah file.');
+    }
     if (result.error) throw new Error(result.error);
     return result.data;
   }
 
-  // 2. Kompatibilitas upsert_nilai_pc ke sheet 'nilai_pc' (bila Code.gs belum punya handler khusus)
-  if (action === 'upsert_nilai_pc') {
-    try {
-      return await callGASRaw('upsert_nilai_pc', payload);
-    } catch (err) {
-      const msg = String(err.message || '').toLowerCase();
-      if (!msg.includes('unknown') && !msg.includes('action') && !msg.includes('tidak dikenal')) {
-        throw err;
-      }
-      const existingAll = await callGASRaw('get_all');
-      const listPC = Array.isArray(existingAll.nilai_pc) ? existingAll.nilai_pc : [];
-      const found = listPC.find(item => String(item.user_id) === String(payload.user_id));
-
-      const recordData = {
-        user_id: payload.user_id,
-        kelas: payload.kelas,
-        p1: payload.p1 === '' ? '' : Number(payload.p1),
-        p2: payload.p2 === '' ? '' : Number(payload.p2),
-        c: payload.c === '' ? '' : Number(payload.c)
-      };
-
-      if (found && found.id) {
-        return await callGASRaw('update', {
-          table: 'nilai_pc',
-          id: found.id,
-          updates: recordData
-        });
-      }
-      return await callGASRaw('insert', {
-        table: 'nilai_pc',
-        record: recordData
-      });
-    }
-  }
-
-  // 3. Semua aksi standar (login, get_all, insert, update, delete, upsert_absensi, dll.)
+  // 2. Semua aksi standar (login, get_all, insert, update, delete, upsert_absensi, dll.)
   return await callGASRaw(action, payload);
 }
 
 // Helper membaca file lokal menjadi Base64 untuk diunggah ke Google Drive
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
+    if (!file) return reject(new Error('File belum dipilih.'));
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
-    reader.onerror = err => reject(err);
+    reader.onload = () => {
+      const resStr = String(reader.result || '');
+      const parts = resStr.split(',');
+      const b64 = parts.length > 1 ? parts[1] : resStr;
+      if (!b64) return reject(new Error('Isi file kosong atau tidak dapat dibaca.'));
+      resolve(b64);
+    };
+    reader.onerror = () => reject(new Error('Gagal membaca file dari perangkat.'));
     reader.readAsDataURL(file);
   });
 }
