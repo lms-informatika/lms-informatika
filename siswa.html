@@ -4,414 +4,649 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Siswa - Mapel Informatika</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f7fe; }
-    .nav-active { background-color: #2563eb; color: #ffffff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35); }
-    .nav-inactive { color: #cbd5e1; }
-    .nav-inactive:hover { background-color: rgba(255,255,255,0.08); color: #ffffff; }
-    .hero-banner {
-      background: linear-gradient(120deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7fe;
+      color: #1e293b;
+      overflow-x: hidden;
+      line-height: 1.5;
     }
-    .sidebar-bg {
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Layout Utama */
+    .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
+    .sidebar-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 30; backdrop-filter: blur(2px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+      width: 260px;
       background: linear-gradient(180deg, #0b1938 0%, #0e224d 58%, #13316e 100%);
+      color: #ffffff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow-y: auto;
+    }
+    .sidebar.open { transform: translateX(0); }
+    @media (min-width: 1024px) {
+      .sidebar { position: static; transform: translateX(0); flex-shrink: 0; }
+      .mobile-only { display: none !important; }
+    }
+
+    .sidebar-brand {
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(59, 130, 246, 0.3); border: 1px solid rgba(147, 197, 253, 0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; display: block; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: rgba(191, 219, 254, 0.85); }
+    .btn-close-sb {
+      width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.12);
+      color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .sidebar-nav { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 11px 15px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      color: #cbd5e1; text-align: left; transition: all 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .nav-btn.nav-active {
+      background: #2563eb; color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+    .nav-divider {
+      margin: 10px 14px 0; padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .nav-guide { color: #fde68a; }
+    .nav-logout { color: #fda4af; }
+
+    .sidebar-footer { padding: 16px; }
+    .sidebar-card {
+      border-radius: 16px; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .sidebar-card-icon {
+      width: 42px; height: 42px; border-radius: 12px; background: rgba(251, 191, 36, 0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+
+    /* Main Content & Top Header */
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; width: 100%; }
+    .topbar {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20; gap: 8px;
+    }
+    @media (min-width: 640px) { .topbar { padding: 12px 26px; } }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .btn-hamburger {
+      width: 40px; height: 40px; border-radius: 12px; background: #f1f5f9;
+      color: #334155; font-size: 18px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .top-title { font-weight: 800; font-size: 15px; color: #1e293b; display: block; line-height: 1.1; }
+    .top-sub { font-size: 11px; color: #94a3b8; display: none; }
+    @media (min-width: 640px) { .top-sub { display: block; } }
+    .kelas-pill {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; white-space: nowrap;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-top {
+      font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+    }
+    .btn-top-guide { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .btn-top-refresh { background: #f1f5f9; color: #334155; }
+    .hide-mobile { display: none; }
+    @media (min-width: 640px) { .hide-mobile { display: inline; } }
+
+    .user-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+    }
+    .avatar-circle {
+      width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff;
+      font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .user-info { text-align: right; max-width: 95px; overflow: hidden; }
+    @media (min-width: 640px) { .user-info { max-width: 170px; } }
+    .user-name { font-size: 11px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-nisn { font-size: 10px; color: #64748b; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Main Container */
+    .container { padding: 16px; max-width: 1150px; width: 100%; margin: 0 auto; flex: 1; }
+    @media (min-width: 640px) { .container { padding: 24px; } }
+    .section-stack { display: flex; flex-direction: column; gap: 22px; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(125deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      border-radius: 24px; padding: 22px; color: #ffffff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    @media (min-width: 768px) { .hero-banner { flex-direction: row; align-items: center; padding: 32px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+      font-size: 11px; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    @media (min-width: 640px) { .hero-title { font-size: 32px; } }
+    .hero-name { color: #fde68a; }
+    .hero-desc { font-size: 13px; color: #dbeafe; max-width: 520px; margin-bottom: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-hero-green {
+      background: #10b981; color: #fff; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .btn-hero-green:disabled { background: rgba(255,255,255,0.22); box-shadow: none; cursor: default; }
+    .btn-hero-white {
+      background: #ffffff; color: #1d4ed8; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hero-illus {
+      display: none; width: 180px; height: 135px; border-radius: 18px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    @media (min-width: 640px) { .hero-illus { display: flex; } }
+
+    /* Section Header */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .sec-title { font-size: 16px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+    .date-pill {
+      font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 10px;
+      background: #ffffff; border: 1px solid #e2e8f0; color: #475569;
+    }
+
+    /* Stat Cards Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+    .stat-card {
+      border-radius: 18px; padding: 16px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+    .stat-emerald { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #a7f3d0; }
+    .stat-blue { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; }
+    .stat-amber { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a; }
+    .stat-purple { background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 1px solid #e9d5ff; }
+    .stat-icon {
+      width: 42px; height: 42px; border-radius: 14px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: #475569; margin-top: 4px; }
+
+    /* Quick Menu */
+    .quick-btn {
+      border-radius: 16px; padding: 14px; display: flex; align-items: center;
+      justify-content: space-between; text-align: left; gap: 8px;
+    }
+    .quick-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .quick-icon {
+      width: 38px; height: 38px; border-radius: 12px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .quick-text { font-size: 13px; font-weight: 700; color: #1e293b; line-height: 1.2; }
+
+    /* White Panels & Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 1024px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card-box {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .page-title { font-size: 22px; font-weight: 800; color: #0f172a; }
+    .page-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: #f8fafc; color: #475569; font-weight: 700; padding: 13px 16px; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; }
+
+    /* Buttons & Badges */
+    .btn-primary {
+      background: #2563eb; color: #fff; font-weight: 700; font-size: 13px;
+      padding: 10px 18px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled { background: #94a3b8; cursor: default; }
+    .btn-soft-blue {
+      display: block; width: 100%; text-align: center; padding: 10px;
+      background: #eff6ff; color: #1d4ed8; border-radius: 12px; font-size: 12px; font-weight: 700;
+    }
+    .btn-purple {
+      width: 100%; padding: 11px; background: #7c3aed; color: #fff;
+      border-radius: 12px; font-size: 13px; font-weight: 700;
+    }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-green { background: #ecfdf5; color: #047857; }
+    .badge-amber { background: #fffbeb; color: #b45309; }
+    .badge-blue { background: #eff6ff; color: #1d4ed8; }
+    .badge-rose { background: #fff1f2; color: #be123c; }
+    .badge-purple { background: #faf5ff; color: #7e22ce; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
+    .form-input {
+      width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 12px;
+      font-size: 14px; background: #fff; color: #1e293b;
+    }
+    .form-input:disabled { background: #f1f5f9; color: #64748b; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+      z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: #ffffff; border-radius: 22px; width: 100%; max-width: 500px;
+      overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box-lg { max-width: 680px; }
+
+    /* Footer */
+    .app-footer {
+      padding: 16px 20px; font-size: 12px; color: #64748b;
+      border-top: 1px solid #e2e8f0; background: rgba(255,255,255,0.75);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
   </style>
 </head>
-<body class="text-slate-800 overflow-x-hidden">
+<body>
 
   <!-- Overlay Mobile Sidebar -->
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+  <div id="sidebarOverlay" onclick="toggleSidebar()" class="sidebar-overlay hidden"></div>
 
-  <div class="min-h-screen flex">
-    <!-- SIDEBAR (Fixed di HP agar tidak mendorong konten) -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 sidebar-bg text-white flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 overflow-y-auto">
+  <div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
       <div>
-        <!-- Brand -->
-        <div class="px-5 py-5 flex items-center justify-between border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/30 border border-blue-300/30 flex items-center justify-center text-xl shadow">
-              🎓
-            </div>
+        <div class="sidebar-brand">
+          <div class="brand-left">
+            <div class="brand-icon">🎓</div>
             <div>
-              <span class="font-extrabold text-base tracking-tight block leading-none">Informatika</span>
-              <span class="text-[11px] text-blue-200/80 font-medium">Student Learning Center</span>
+              <span class="brand-title">Informatika</span>
+              <span class="brand-sub">Student Learning Center</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden w-8 h-8 rounded-lg bg-white/10 text-slate-200 hover:text-white flex items-center justify-center text-sm">✕</button>
+          <button onclick="toggleSidebar()" class="btn-close-sb mobile-only">✕</button>
         </div>
 
-        <!-- Menu Navigasi -->
-        <nav class="p-3.5 space-y-1 text-sm font-medium">
-          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-active">
+        <nav class="sidebar-nav">
+          <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn nav-active">
             <span>🏠</span> Dashboard
           </button>
-          <button onclick="switchTab('absensi')" id="nav-absensi" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn">
             <span>📅</span> Absensi
           </button>
-          <button onclick="switchTab('materi')" id="nav-materi" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn">
             <span>📖</span> Materi Pembelajaran
           </button>
-          <button onclick="switchTab('tugas')" id="nav-tugas" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('tugas')" id="nav-tugas" class="nav-btn">
             <span>☁️</span> Pengumpulan Tugas
           </button>
-          <button onclick="switchTab('kuis')" id="nav-kuis" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('kuis')" id="nav-kuis" class="nav-btn">
             <span>✅</span> Kuis Online
           </button>
-          <button onclick="switchTab('nilai')" id="nav-nilai" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('nilai')" id="nav-nilai" class="nav-btn">
             <span>🏆</span> Riwayat Nilai
           </button>
         </nav>
 
-        <!-- Menu Bawah -->
-        <div class="mx-3.5 mt-2 pt-3 border-t border-white/10 space-y-1 text-sm font-medium">
-          <button onclick="mulaiPanduanSiswa(true)" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-amber-200 hover:bg-white/10 transition">
+        <div class="nav-divider">
+          <button onclick="mulaiPanduanSiswa(true)" class="nav-btn nav-guide">
             <span>❓</span> Panduan Pemakaian
           </button>
-          <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive">
+          <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn">
             <span>⚙️</span> Pengaturan Akun
           </button>
-          <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-rose-300 hover:bg-rose-500/15 transition">
+          <button onclick="logout()" class="nav-btn nav-logout">
             <span>🚪</span> Logout
           </button>
         </div>
       </div>
 
-      <!-- Ilustrasi Bawah Sidebar -->
-      <div class="p-4 pt-6 pointer-events-none select-none">
-        <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-2xl shrink-0">
-            📚
-          </div>
-          <div class="text-xs leading-snug">
-            <p class="font-bold text-white" id="sidebarKelasBadge">Kelas -</p>
-            <p class="text-blue-200/80 text-[11px] mt-0.5">Belajar • Berkarya • Berinovasi</p>
+      <div class="sidebar-footer">
+        <div class="sidebar-card">
+          <div class="sidebar-card-icon">📚</div>
+          <div>
+            <p style="font-weight:700;font-size:13px;" id="sidebarKelasBadge">Kelas -</p>
+            <p style="font-size:11px;color:#bfdbfe;margin-top:2px;">Belajar • Berkarya • Berinovasi</p>
           </div>
         </div>
       </div>
     </aside>
 
     <!-- KONTEN UTAMA -->
-    <div class="flex-1 flex flex-col min-w-0 w-full">
+    <div class="main-area">
       <!-- Top Header -->
-      <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-7 py-3 flex items-center justify-between sticky top-0 z-20 gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold shrink-0">☰</button>
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xl hidden sm:inline">🎓</span>
-            <div class="truncate">
-              <span class="font-extrabold text-sm md:text-base text-slate-800 block leading-tight truncate">Informatika</span>
-              <span class="text-[11px] text-slate-400 hidden sm:block">Portal Belajar Siswa</span>
-            </div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button onclick="toggleSidebar()" class="btn-hamburger mobile-only">☰</button>
+          <div>
+            <span class="top-title">Informatika</span>
+            <span class="top-sub">Portal Belajar Siswa</span>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shrink-0" id="headerKelasBadge">Kelas -</span>
+          <span class="kelas-pill" id="headerKelasBadge">Kelas -</span>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="mulaiPanduanSiswa(true)" class="text-xs font-bold px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition" title="Lihat Panduan Cara Pakai">❓ <span class="hidden sm:inline">Panduan</span></button>
-          <button onclick="refreshAllData()" id="btnRefresh" class="text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔄 <span class="hidden sm:inline">Muat Ulang</span></button>
-          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-full pl-1.5 pr-2.5 sm:pr-3 py-1">
-            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs shrink-0" id="avatarInitial">S</div>
-            <div class="text-right leading-tight max-w-[90px] sm:max-w-[180px]">
-              <p class="text-xs font-bold text-slate-800 truncate" id="headerSiswaName">Nama Siswa</p>
-              <p class="text-[10px] text-slate-500 font-mono truncate" id="headerNisn">NISN: -</p>
+        <div class="topbar-right">
+          <button onclick="mulaiPanduanSiswa(true)" class="btn-top btn-top-guide" title="Lihat Panduan Cara Pakai">
+            ❓ <span class="hide-mobile">Panduan</span>
+          </button>
+          <button onclick="refreshAllData()" id="btnRefresh" class="btn-top btn-top-refresh">
+            🔄 <span class="hide-mobile">Muat Ulang</span>
+          </button>
+          <div class="user-chip">
+            <div class="avatar-circle" id="avatarInitial">S</div>
+            <div class="user-info">
+              <p class="user-name" id="headerSiswaName">Nama Siswa</p>
+              <p class="user-nisn" id="headerNisn">NISN: -</p>
             </div>
           </div>
         </div>
       </header>
 
       <!-- AREA TAB DINAMIS -->
-      <main class="p-4 sm:p-6 md:p-7 max-w-6xl w-full mx-auto space-y-6 flex-1">
+      <main class="container">
 
         <!-- 1. TAB DASHBOARD SISWA -->
-        <section id="tab-dashboard" class="space-y-6">
-          <!-- Banner Hero Sambutan -->
-          <div class="hero-banner rounded-3xl p-5 sm:p-7 md:p-8 text-white shadow-lg shadow-blue-900/10 flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
-            <div class="space-y-3 max-w-xl relative z-10 w-full">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-blue-50">
-                <span>👋</span> Halo, Semangat Belajar Informatika!
-              </div>
-              <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-                Selamat Datang,<br><span id="welcomeSiswaName" class="text-amber-200">Siswa Informatika</span>!
+        <section id="tab-dashboard" class="section-stack">
+          <div class="hero-banner">
+            <div>
+              <div class="hero-badge">👋 Halo, Semangat Belajar Informatika!</div>
+              <h1 class="hero-title">
+                Selamat Datang,<br><span id="welcomeSiswaName" class="hero-name">Siswa Informatika</span>!
               </h1>
-              <p class="text-blue-100 text-xs sm:text-sm md:text-base leading-relaxed">
+              <p class="hero-desc">
                 Mari pelajari materi, selesaikan tugas tepat waktu, dan raih nilai terbaik di mata pelajaran Informatika.
               </p>
-              <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                <button onclick="absenHadirSekarang()" id="btnAbsenCepat" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              <div class="hero-actions">
+                <button onclick="absenHadirSekarang()" id="btnAbsenCepat" class="btn-hero-green">
                   <span>✅</span> <span>Klik Hadir Hari Ini</span>
                 </button>
-                <button onclick="switchTab('materi')" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                <button onclick="switchTab('materi')" class="btn-hero-white">
                   <span>Mulai Belajar</span> <span>→</span>
                 </button>
               </div>
-              <div class="flex items-center gap-1.5 pt-1">
-                <span class="w-4 h-1.5 rounded-full bg-white"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-              </div>
             </div>
 
-            <!-- Ilustrasi Kanan Banner -->
-            <div class="relative z-10 hidden sm:flex items-center justify-center shrink-0">
-              <div class="w-40 h-32 md:w-48 md:h-36 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex flex-col items-center justify-center shadow-inner">
-                <div class="text-4xl md:text-5xl mb-1">🎓💻</div>
-                <div class="flex items-center gap-1.5 text-xl">
-                  <span>📘</span><span>📗</span><span>📙</span>
-                </div>
-              </div>
+            <div class="hero-illus">
+              <div style="font-size:38px;margin-bottom:4px;">🎓💻</div>
+              <div style="font-size:18px;letter-spacing:4px;">📘📗📙</div>
             </div>
           </div>
 
-          <!-- Ringkasan Data -->
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
-                <span class="text-blue-600">📊</span> Ringkasan Belajar
-              </h2>
-              <span class="text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-xl bg-white border border-slate-200 text-slate-600 shadow-2xs shrink-0" id="badgeTanggalHariIni">
-                📅 Hari Ini
-              </span>
+          <!-- Ringkasan Belajar -->
+          <div>
+            <div class="sec-head">
+              <h2 class="sec-title"><span>📊</span> Ringkasan Belajar</h2>
+              <span class="date-pill" id="badgeTanggalHariIni">📅 Hari Ini</span>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <!-- Total Kehadiran -->
-              <div onclick="switchTab('absensi')" class="cursor-pointer bg-gradient-to-br from-emerald-50 via-emerald-50/70 to-teal-100/60 border border-emerald-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-emerald-500/25 shrink-0">📅</div>
-                <div class="pt-1">
-                  <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-none" id="statHadir">0 Hari</p>
-                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Total Kehadiran</p>
+            <div class="grid-4">
+              <div onclick="switchTab('absensi')" class="stat-card stat-emerald">
+                <div class="stat-icon" style="background:#10b981;">📅</div>
+                <div>
+                  <p class="stat-val" id="statHadir">0 Hari</p>
+                  <p class="stat-lbl">Total Kehadiran</p>
                 </div>
               </div>
 
-              <!-- Materi Tersedia -->
-              <div onclick="switchTab('materi')" class="cursor-pointer bg-gradient-to-br from-blue-50 via-blue-50/70 to-indigo-100/60 border border-blue-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-blue-600/25 shrink-0">📖</div>
-                <div class="pt-1">
-                  <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-none" id="statMateri">0</p>
-                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Materi Tersedia</p>
+              <div onclick="switchTab('materi')" class="stat-card stat-blue">
+                <div class="stat-icon" style="background:#2563eb;">📖</div>
+                <div>
+                  <p class="stat-val" id="statMateri">0</p>
+                  <p class="stat-lbl">Materi Tersedia</p>
                 </div>
               </div>
 
-              <!-- Tugas Aktif -->
-              <div onclick="switchTab('tugas')" class="cursor-pointer bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/60 border border-amber-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-amber-500/25 shrink-0">☁️</div>
-                <div class="pt-1">
-                  <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-none" id="statTugas">0</p>
-                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Tugas Aktif</p>
+              <div onclick="switchTab('tugas')" class="stat-card stat-amber">
+                <div class="stat-icon" style="background:#f59e0b;">☁️</div>
+                <div>
+                  <p class="stat-val" id="statTugas">0</p>
+                  <p class="stat-lbl">Tugas Aktif</p>
                 </div>
               </div>
 
-              <!-- Kuis Aktif -->
-              <div onclick="switchTab('kuis')" class="cursor-pointer bg-gradient-to-br from-purple-50 via-purple-50/70 to-fuchsia-100/60 border border-purple-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-purple-600/25 shrink-0">🏆</div>
-                <div class="pt-1">
-                  <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-none" id="statKuis">0</p>
-                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Kuis Aktif</p>
+              <div onclick="switchTab('kuis')" class="stat-card stat-purple">
+                <div class="stat-icon" style="background:#7c3aed;">🏆</div>
+                <div>
+                  <p class="stat-val" id="statKuis">0</p>
+                  <p class="stat-lbl">Kuis Aktif</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Menu Cepat -->
-          <div class="space-y-3">
-            <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
-              <span class="text-amber-500">⚡</span> Menu Cepat
-            </h3>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <button onclick="switchTab('materi')" class="bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">📖</div>
-                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Materi Belajar</span>
+          <div>
+            <div class="sec-head">
+              <h3 class="sec-title"><span>⚡</span> Menu Cepat</h3>
+            </div>
+            <div class="grid-4">
+              <button onclick="switchTab('materi')" class="quick-btn stat-blue">
+                <div class="quick-left">
+                  <div class="quick-icon" style="background:#2563eb;">📖</div>
+                  <span class="quick-text">Materi Belajar</span>
                 </div>
-                <span class="text-blue-600 font-bold group-hover:translate-x-1 transition">›</span>
+                <span style="color:#2563eb;font-weight:800;font-size:18px;">›</span>
               </button>
 
-              <button onclick="switchTab('tugas')" class="bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">☁️</div>
-                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Kumpul Tugas</span>
+              <button onclick="switchTab('tugas')" class="quick-btn stat-emerald">
+                <div class="quick-left">
+                  <div class="quick-icon" style="background:#10b981;">☁️</div>
+                  <span class="quick-text">Kumpul Tugas</span>
                 </div>
-                <span class="text-emerald-600 font-bold group-hover:translate-x-1 transition">›</span>
+                <span style="color:#059669;font-weight:800;font-size:18px;">›</span>
               </button>
 
-              <button onclick="switchTab('kuis')" class="bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">✅</div>
-                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Kuis Online</span>
+              <button onclick="switchTab('kuis')" class="quick-btn stat-purple">
+                <div class="quick-left">
+                  <div class="quick-icon" style="background:#7c3aed;">✅</div>
+                  <span class="quick-text">Kuis Online</span>
                 </div>
-                <span class="text-purple-600 font-bold group-hover:translate-x-1 transition">›</span>
+                <span style="color:#7c3aed;font-weight:800;font-size:18px;">›</span>
               </button>
 
-              <button onclick="switchTab('nilai')" class="bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">🏆</div>
-                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Riwayat Nilai</span>
+              <button onclick="switchTab('nilai')" class="quick-btn stat-amber">
+                <div class="quick-left">
+                  <div class="quick-icon" style="background:#f59e0b;">🏆</div>
+                  <span class="quick-text">Riwayat Nilai</span>
                 </div>
-                <span class="text-amber-600 font-bold group-hover:translate-x-1 transition">›</span>
+                <span style="color:#d97706;font-weight:800;font-size:18px;">›</span>
               </button>
             </div>
           </div>
 
-          <!-- Grafik Kehadiran & Materi Terbaru -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
-              <h3 class="font-extrabold text-slate-800 mb-4 flex items-center gap-2">
-                <span class="text-blue-600">📊</span> Grafik Kehadiran Saya
-              </h3>
-              <div class="h-60">
+          <!-- Grafik & Materi Terbaru -->
+          <div class="grid-2">
+            <div class="card-box">
+              <h3 class="sec-title" style="margin-bottom:14px;"><span>📊</span> Grafik Kehadiran Saya</h3>
+              <div style="height:220px;">
                 <canvas id="chartAbsensiSiswa"></canvas>
               </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <h3 class="font-extrabold text-slate-800 flex items-center gap-2">
-                    <span class="text-blue-600">📖</span> Materi Terbaru
-                  </h3>
-                  <button onclick="switchTab('materi')" class="text-xs font-semibold text-blue-600 hover:underline">Lihat Semua →</button>
-                </div>
-                <div id="dashMateriList" class="space-y-2.5 text-sm text-slate-500">Memuat materi...</div>
+            <div class="card-box">
+              <div class="sec-head">
+                <h3 class="sec-title"><span>📖</span> Materi Terbaru</h3>
+                <button onclick="switchTab('materi')" style="font-size:12px;font-weight:700;color:#2563eb;">Lihat Semua →</button>
               </div>
+              <div id="dashMateriList" style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#64748b;">Memuat materi...</div>
             </div>
           </div>
         </section>
 
         <!-- 2. TAB ABSENSI SISWA -->
-        <section id="tab-absensi" class="hidden space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <section id="tab-absensi" class="section-stack hidden">
+          <div class="card-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
             <div>
-              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Absensi Kehadiran</h1>
-              <p class="text-slate-500 text-xs sm:text-sm mt-1">Klik tombol Hadir pada hari jadwal pelajaran Informatika berlangsung</p>
+              <h1 class="page-title">Absensi Kehadiran</h1>
+              <p class="page-sub">Klik tombol Hadir pada hari jadwal pelajaran Informatika berlangsung</p>
             </div>
-            <button onclick="absenHadirSekarang()" id="btnAbsenTab" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl text-sm font-bold shadow transition w-full sm:w-auto">✅ Konfirmasi Hadir Hari Ini</button>
+            <button onclick="absenHadirSekarang()" id="btnAbsenTab" class="btn-primary">✅ Konfirmasi Hadir Hari Ini</button>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+          <div class="table-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <th class="px-5 py-3.5">No</th>
-                  <th class="px-5 py-3.5">Tanggal</th>
-                  <th class="px-5 py-3.5">Status Kehadiran</th>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Status Kehadiran</th>
                 </tr>
               </thead>
-              <tbody id="tabelRiwayatAbsen" class="divide-y divide-slate-100"></tbody>
+              <tbody id="tabelRiwayatAbsen"></tbody>
             </table>
           </div>
         </section>
 
         <!-- 3. TAB MATERI PEMBELAJARAN -->
-        <section id="tab-materi" class="hidden space-y-6">
+        <section id="tab-materi" class="section-stack hidden">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Materi Pembelajaran</h1>
-            <p class="text-slate-500 text-xs sm:text-sm">Pelajari modul dan video pembelajaran Informatika kelas <span id="lblKelasMateri"></span></p>
+            <h1 class="page-title">Materi Pembelajaran</h1>
+            <p class="page-sub">Pelajari modul dan video pembelajaran Informatika kelas <span id="lblKelasMateri"></span></p>
           </div>
-          <div id="gridMateriSiswa" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+          <div id="gridMateriSiswa" class="grid-3"></div>
         </section>
 
         <!-- 4. TAB PENGUMPULAN TUGAS -->
-        <section id="tab-tugas" class="hidden space-y-6">
+        <section id="tab-tugas" class="section-stack hidden">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Pengumpulan Tugas</h1>
-            <p class="text-slate-500 text-xs sm:text-sm">Kumpulkan file tugas praktik (DOCX, XLSX, PDF, ZIP, Gambar) atau link Google Drive</p>
+            <h1 class="page-title">Pengumpulan Tugas</h1>
+            <p class="page-sub">Kumpulkan file tugas praktik (DOCX, XLSX, PDF, ZIP, Gambar) atau link Google Drive</p>
           </div>
-          <div id="listTugasSiswa" class="space-y-4"></div>
+          <div id="listTugasSiswa" style="display:flex;flex-direction:column;gap:14px;"></div>
         </section>
 
         <!-- 5. TAB KUIS ONLINE -->
-        <section id="tab-kuis" class="hidden space-y-6">
+        <section id="tab-kuis" class="section-stack hidden">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Kuis Online</h1>
-            <p class="text-slate-500 text-xs sm:text-sm">Kerjakan evaluasi pilihan ganda sesuai durasi waktu yang ditentukan</p>
+            <h1 class="page-title">Kuis Online</h1>
+            <p class="page-sub">Kerjakan evaluasi pilihan ganda sesuai durasi waktu yang ditentukan</p>
           </div>
-          <div id="gridKuisSiswa" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+          <div id="gridKuisSiswa" class="grid-2"></div>
         </section>
 
         <!-- 6. TAB RIWAYAT NILAI -->
-        <section id="tab-nilai" class="hidden space-y-6">
+        <section id="tab-nilai" class="section-stack hidden">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Riwayat Nilai Saya</h1>
-            <p class="text-slate-500 text-xs sm:text-sm">Rekap nilai tugas dan skor kuis online yang telah diselesaikan</p>
+            <h1 class="page-title">Riwayat Nilai Saya</h1>
+            <p class="page-sub">Rekap nilai tugas dan skor kuis online yang telah diselesaikan</p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <h3 class="font-bold text-slate-800">☁️ Nilai Tugas Praktik</h3>
-              <div id="listNilaiTugasSiswa" class="divide-y text-sm"></div>
+          <div class="grid-2">
+            <div class="card-box">
+              <h3 class="sec-title" style="margin-bottom:12px;">☁️ Nilai Tugas Praktik</h3>
+              <div id="listNilaiTugasSiswa" style="font-size:13px;"></div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <h3 class="font-bold text-slate-800">✅ Skor Kuis Online</h3>
-              <div id="listNilaiKuisSiswa" class="divide-y text-sm"></div>
+            <div class="card-box">
+              <h3 class="sec-title" style="margin-bottom:12px;">✅ Skor Kuis Online</h3>
+              <div id="listNilaiKuisSiswa" style="font-size:13px;"></div>
             </div>
           </div>
         </section>
 
         <!-- 7. TAB PENGATURAN AKUN -->
-        <section id="tab-pengaturan" class="hidden space-y-6 max-w-lg">
+        <section id="tab-pengaturan" class="section-stack hidden" style="max-width:480px;">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Pengaturan Akun Siswa</h1>
-            <p class="text-slate-500 text-xs sm:text-sm">Ganti password default demi keamanan akun Anda</p>
+            <h1 class="page-title">Pengaturan Akun Siswa</h1>
+            <p class="page-sub">Ganti password default demi keamanan akun Anda</p>
           </div>
-          <form id="formUbahPassword" class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Lengkap</label>
-              <input type="text" id="profilNama" disabled class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-500">
+          <form id="formUbahPassword" class="card-box">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="profilNama" disabled class="form-input">
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password Baru</label>
-              <input type="password" id="profilNewPassword" required placeholder="Masukkan password baru..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm">
+            <div class="form-group">
+              <label class="form-label">Password Baru</label>
+              <input type="password" id="profilNewPassword" required placeholder="Masukkan password baru..." class="form-input">
             </div>
-            <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Password Baru</button>
+            <button type="submit" class="btn-primary" style="width:100%;">Simpan Password Baru</button>
           </form>
         </section>
 
       </main>
 
-      <!-- Footer Bawah -->
-      <footer class="px-5 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60">
-        <p>© 2026 <strong class="text-slate-700">Informatika.</strong> Belajar, Berkarya, dan Berinovasi.</p>
-        <p class="font-semibold text-slate-600">❤️ SMP Negeri 1 Sukaresmi</p>
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>© 2026 <strong>Informatika.</strong> Belajar, Berkarya, dan Berinovasi.</p>
+        <p style="font-weight:700;">❤️ SMP Negeri 1 Sukaresmi</p>
       </footer>
     </div>
   </div>
 
-  <!-- MODAL PANDUAN PEMAKAIAN INTERAKTIF (ONBOARDING FIRST-TIME LOGIN) -->
-  <div id="modalPanduanSiswa" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 text-white px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/20 border border-white/25 flex items-center justify-center text-xl sm:text-2xl shrink-0" id="panduanIcon">👋</div>
-          <div class="min-w-0">
-            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-blue-100 block" id="panduanStepBadge">Langkah 1 dari 7</span>
-            <h3 class="font-extrabold text-sm sm:text-lg leading-tight" id="panduanJudul">Selamat Datang di LMS Informatika!</h3>
+  <!-- MODAL PANDUAN PEMAKAIAN INTERAKTIF -->
+  <div id="modalPanduanSiswa" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="background:linear-gradient(90deg,#1d4ed8,#2563eb,#4f46e5);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <div id="panduanIcon" style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👋</div>
+          <div style="min-width:0;">
+            <span id="panduanStepBadge" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#dbeafe;display:block;">Langkah 1 dari 7</span>
+            <h3 id="panduanJudul" style="font-weight:800;font-size:15px;line-height:1.25;">Selamat Datang di LMS Informatika!</h3>
           </div>
         </div>
-        <button onclick="selesaiPanduanSiswa()" class="text-white/80 hover:text-white text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/10 shrink-0">Lewati</button>
+        <button onclick="selesaiPanduanSiswa()" style="color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.15);flex-shrink:0;">Lewati</button>
       </div>
 
-      <div class="w-full bg-slate-100 h-1.5">
-        <div id="panduanProgressBar" class="bg-blue-600 h-1.5 transition-all duration-300" style="width: 14.28%;"></div>
+      <div style="width:100%;background:#e2e8f0;height:5px;">
+        <div id="panduanProgressBar" style="background:#2563eb;height:5px;width:14.28%;transition:width 0.3s;"></div>
       </div>
 
-      <div class="p-5 sm:p-6 space-y-4">
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="panduanDeskripsi"></p>
+      <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+        <p id="panduanDeskripsi" style="font-size:13px;color:#475569;line-height:1.6;"></p>
 
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs text-blue-900 space-y-1.5">
-          <p class="font-bold flex items-center gap-1.5"><span>💡</span> Tips Penting:</p>
-          <p id="panduanTipsText" class="text-blue-800/90 leading-relaxed"></p>
+        <div style="padding:14px;border-radius:14px;background:#eff6ff;border:1px solid #bfdbfe;font-size:12px;color:#1e3a8a;">
+          <p style="font-weight:700;margin-bottom:4px;">💡 Tips Penting:</p>
+          <p id="panduanTipsText" style="line-height:1.5;"></p>
         </div>
 
-        <div class="flex items-center justify-between pt-2 gap-2">
-          <button type="button" id="btnPanduanPrev" onclick="geserPanduan(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-bold transition">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;">
+          <button type="button" id="btnPanduanPrev" onclick="geserPanduan(-1)" style="padding:9px 14px;border-radius:12px;border:1px solid #cbd5e1;color:#475569;font-size:12px;font-weight:700;">
             ← Sebelumnya
           </button>
-          <div class="flex items-center gap-1" id="panduanDots"></div>
-          <button type="button" id="btnPanduanNext" onclick="geserPanduan(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow transition">
+          <div id="panduanDots" style="display:flex;align-items:center;gap:5px;"></div>
+          <button type="button" id="btnPanduanNext" onclick="geserPanduan(1)" class="btn-primary" style="font-size:12px;padding:9px 16px;">
             Lanjut →
           </button>
         </div>
@@ -419,47 +654,47 @@
     </div>
   </div>
 
-  <!-- MODAL UPLOAD TUGAS (GOOGLE DRIVE VIA GAS) -->
-  <div id="modalUploadTugas" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-lg text-slate-800" id="judulModalUpload">Kumpulkan Tugas</h3>
-        <button onclick="closeModal('modalUploadTugas')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+  <!-- MODAL UPLOAD TUGAS -->
+  <div id="modalUploadTugas" class="modal-backdrop hidden">
+    <div class="modal-box" style="padding:22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:16px;">
+        <h3 id="judulModalUpload" style="font-weight:800;font-size:16px;color:#0f172a;">Kumpulkan Tugas</h3>
+        <button onclick="closeModal('modalUploadTugas')" style="color:#64748b;font-weight:700;font-size:18px;">✕</button>
       </div>
-      <form id="formUploadTugas" class="space-y-4">
+      <form id="formUploadTugas">
         <input type="hidden" id="uploadTugasId">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Opsi 1: Unggah File dari HP / Laptop (Maks 5MB)</label>
-          <input type="file" id="uploadFileInput" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+        <div class="form-group">
+          <label class="form-label">Opsi 1: Unggah File dari HP / Laptop (Maks 5MB)</label>
+          <input type="file" id="uploadFileInput" class="form-input" style="font-size:12px;">
         </div>
-        <div class="text-center text-xs text-slate-400 font-semibold">— ATAU —</div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Opsi 2: Tempel Link Tugas (Google Drive / Docs)</label>
-          <input type="url" id="uploadLinkInput" placeholder="[https://drive.google.com/](https://drive.google.com/)..." class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm">
+        <div style="text-align:center;font-size:11px;font-weight:700;color:#94a3b8;margin:12px 0;">— ATAU —</div>
+        <div class="form-group">
+          <label class="form-label">Opsi 2: Tempel Link Tugas (Google Drive / Docs)</label>
+          <input type="url" id="uploadLinkInput" placeholder="https://drive.google.com/..." class="form-input">
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modalUploadTugas')" class="px-4 py-2 text-sm text-slate-600">Batal</button>
-          <button type="submit" id="btnSubmitTugas" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold">Kirim Tugas</button>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" onclick="closeModal('modalUploadTugas')" style="padding:10px 14px;font-size:13px;color:#64748b;font-weight:600;">Batal</button>
+          <button type="submit" id="btnSubmitTugas" class="btn-primary">Kirim Tugas</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL PENGERJAAN KUIS ONLINE -->
-  <div id="modalKerjakanKuis" class="fixed inset-0 bg-slate-900/75 hidden items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-5 my-6 shadow-xl">
-      <div class="flex items-center justify-between border-b pb-3 gap-2">
-        <div class="min-w-0">
-          <h3 class="font-bold text-base sm:text-lg text-slate-800 truncate" id="judulKuisAktif">Judul Kuis</h3>
-          <p class="text-xs text-slate-500">Pilih jawaban yang paling tepat sebelum waktu habis.</p>
+  <div id="modalKerjakanKuis" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-lg" style="padding:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;gap:10px;">
+        <div style="min-width:0;">
+          <h3 id="judulKuisAktif" style="font-weight:800;font-size:16px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Judul Kuis</h3>
+          <p style="font-size:12px;color:#64748b;">Pilih jawaban yang paling tepat sebelum waktu habis.</p>
         </div>
-        <div class="px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-mono font-bold text-sm sm:text-base shrink-0" id="timerKuis">15:00</div>
+        <div id="timerKuis" style="padding:6px 12px;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;font-family:monospace;font-weight:800;font-size:15px;flex-shrink:0;">15:00</div>
       </div>
 
-      <form id="formJawabKuis" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1"></form>
+      <form id="formJawabKuis" style="max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px;"></form>
 
-      <div class="flex justify-end gap-2 pt-3 border-t">
-        <button type="button" onclick="selesaikanKuis()" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow">Kirim Jawaban Kuis</button>
+      <div style="border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px;display:flex;justify-content:flex-end;">
+        <button type="button" onclick="selesaikanKuis()" style="width:100%;padding:12px;background:#059669;color:#fff;border-radius:12px;font-size:14px;font-weight:700;">Kirim Jawaban Kuis</button>
       </div>
     </div>
   </div>
@@ -556,7 +791,7 @@
       }
 
       document.getElementById('panduanDots').innerHTML = daftarLangkahPanduan.map((_, i) => `
-        <span class="h-2 rounded-full transition-all ${i === indexPanduan ? 'w-5 bg-blue-600' : 'w-2 bg-slate-300'}"></span>
+        <span style="height:8px;border-radius:999px;transition:all 0.2s;width:${i === indexPanduan ? '20px' : '8px'};background:${i === indexPanduan ? '#2563eb' : '#cbd5e1'};"></span>
       `).join('');
 
       const btnPrev = document.getElementById('btnPanduanPrev');
@@ -565,10 +800,10 @@
       btnPrev.style.visibility = indexPanduan === 0 ? 'hidden' : 'visible';
       if (indexPanduan === total - 1) {
         btnNext.textContent = 'Mulai Belajar 🚀';
-        btnNext.className = 'px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition';
+        btnNext.style.background = '#059669';
       } else {
         btnNext.textContent = 'Lanjut →';
-        btnNext.className = 'px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow transition';
+        btnNext.style.background = '#2563eb';
       }
     }
 
@@ -617,7 +852,7 @@
       } catch (err) {
         alert('Gagal memuat data dari Google Sheets: ' + err.message);
       } finally {
-        btn.innerHTML = '🔄 <span class="hidden sm:inline">Muat Ulang</span>';
+        btn.innerHTML = '🔄 <span class="hide-mobile">Muat Ulang</span>';
         btn.disabled = false;
       }
     }
@@ -646,7 +881,7 @@
     }
 
     function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('sidebarOverlay').classList.toggle('hidden');
     }
 
@@ -655,24 +890,22 @@
       tabs.forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const nav = document.getElementById(`nav-${t}`);
-        if (nav) nav.className = 'w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-inactive';
+        if (nav) nav.classList.remove('nav-active');
       });
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
       const activeNav = document.getElementById(`nav-${tabName}`);
-      if (activeNav) activeNav.className = 'w-full flex items-center gap-3 px-4 py-2.5 rounded-xl transition nav-active';
+      if (activeNav) activeNav.classList.add('nav-active');
       if (closeMobileMenu && window.innerWidth < 1024) {
         const sb = document.getElementById('sidebar');
-        if (!sb.classList.contains('-translate-x-full')) toggleSidebar();
+        if (sb.classList.contains('open')) toggleSidebar();
       }
     }
 
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
-      document.getElementById(id).classList.add('flex');
     }
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
-      document.getElementById(id).classList.remove('flex');
     }
 
     function logout() {
@@ -690,36 +923,36 @@
         b1.innerHTML = '<span>✔️</span> <span>Sudah Absen Hari Ini</span>';
         b2.textContent = '✔️ Sudah Absen Hari Ini';
         b1.disabled = true; b2.disabled = true;
-        b1.classList.replace('bg-emerald-500', 'bg-white/20');
-        b2.classList.replace('bg-blue-600', 'bg-slate-400');
       }
 
       const sorted = myAbsen.slice().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
       document.getElementById('tabelRiwayatAbsen').innerHTML = sorted.map((a, idx) => `
         <tr>
-          <td class="px-5 py-3 text-slate-500">${idx + 1}</td>
-          <td class="px-5 py-3 font-medium">${a.tanggal}</td>
-          <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">${a.status}</span></td>
+          <td style="color:#64748b;">${idx + 1}</td>
+          <td style="font-weight:600;">${a.tanggal}</td>
+          <td><span class="badge badge-green">${a.status}</span></td>
         </tr>
-      `).join('') || '<tr><td colspan="3" class="p-4 text-center text-slate-400">Belum ada riwayat absensi.</td></tr>';
+      `).join('') || '<tr><td colspan="3" style="padding:18px;text-align:center;color:#94a3b8;">Belum ada riwayat absensi.</td></tr>';
 
       const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
       myAbsen.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
 
-      const ctx = document.getElementById('chartAbsensiSiswa').getContext('2d');
-      if (window.chartSiswa) window.chartSiswa.destroy();
-      window.chartSiswa = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Hadir', 'Izin', 'Sakit', 'Alpa'],
-          datasets: [{
-            data: [counts.Hadir, counts.Izin, counts.Sakit, counts.Alpa],
-            backgroundColor: ['#10b981', '#2563eb', '#f59e0b', '#ef4444'],
-            borderRadius: 8
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
+      if (typeof Chart !== 'undefined') {
+        const ctx = document.getElementById('chartAbsensiSiswa').getContext('2d');
+        if (window.chartSiswa) window.chartSiswa.destroy();
+        window.chartSiswa = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Hadir', 'Izin', 'Sakit', 'Alpa'],
+            datasets: [{
+              data: [counts.Hadir, counts.Izin, counts.Sakit, counts.Alpa],
+              backgroundColor: ['#10b981', '#2563eb', '#f59e0b', '#ef4444'],
+              borderRadius: 8
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+      }
     }
 
     async function absenHadirSekarang() {
@@ -733,22 +966,22 @@
     function renderMateriSiswa(list) {
       const rev = list.slice().reverse();
       document.getElementById('dashMateriList').innerHTML = rev.slice(0, 3).map(m => `
-        <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between gap-2">
-          <span class="font-semibold text-slate-700 truncate">${m.judul}</span>
-          <a href="${m.url_file}" target="_blank" class="text-xs text-blue-600 font-bold shrink-0">Buka ↗</a>
+        <div style="padding:12px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.judul}</span>
+          <a href="${m.url_file}" target="_blank" style="font-size:12px;color:#2563eb;font-weight:700;flex-shrink:0;">Buka ↗</a>
         </div>
       `).join('') || 'Belum ada materi tersedia.';
 
       document.getElementById('gridMateriSiswa').innerHTML = rev.map(m => `
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between space-y-4">
+        <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
           <div>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase ${m.tipe === 'video' ? 'bg-blue-50 text-blue-600' : 'bg-rose-50 text-rose-600'}">${m.tipe}</span>
-            <h3 class="font-bold text-slate-800 text-base mt-3">${m.judul}</h3>
-            <p class="text-xs text-slate-500 mt-1">${m.deskripsi || ''}</p>
+            <span class="badge ${m.tipe === 'video' ? 'badge-blue' : 'badge-rose'}" style="text-transform:uppercase;">${m.tipe}</span>
+            <h3 style="font-weight:800;font-size:16px;color:#0f172a;margin-top:10px;">${m.judul}</h3>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">${m.deskripsi || ''}</p>
           </div>
-          <a href="${m.url_file}" target="_blank" class="w-full text-center py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold transition">Pelajari Materi ↗</a>
+          <a href="${m.url_file}" target="_blank" class="btn-soft-blue">Pelajari Materi ↗</a>
         </div>
-      `).join('') || '<p class="text-sm text-slate-400">Belum ada materi untuk kelas Anda.</p>';
+      `).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada materi untuk kelas Anda.</p>';
     }
 
     // --- PENGUMPULAN TUGAS ---
@@ -760,27 +993,27 @@
       document.getElementById('listTugasSiswa').innerHTML = tugasList.slice().reverse().map(t => {
         const sub = mapSub[t.id];
         return `
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-bold text-slate-800 text-base">${t.judul}</h3>
+          <div class="card-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+            <div style="flex:1;min-width:220px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <h3 style="font-weight:800;font-size:16px;color:#0f172a;">${t.judul}</h3>
                 ${sub
-                  ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">Sudah Dikumpulkan ${sub.nilai ? '(Nilai: ' + sub.nilai + ')' : ''}</span>`
-                  : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700">Belum Dikumpulkan</span>`
+                  ? `<span class="badge badge-green">Sudah Dikumpulkan ${sub.nilai ? '(Nilai: ' + sub.nilai + ')' : ''}</span>`
+                  : `<span class="badge badge-amber">Belum Dikumpulkan</span>`
                 }
               </div>
-              <p class="text-xs text-slate-500">${t.instruksi}</p>
-              <p class="text-xs text-rose-500 font-semibold">Batas Waktu: ${t.deadline}</p>
+              <p style="font-size:13px;color:#475569;">${t.instruksi}</p>
+              <p style="font-size:12px;color:#e11d48;font-weight:700;margin-top:4px;">Batas Waktu: ${t.deadline}</p>
             </div>
-            <div class="shrink-0">
+            <div>
               ${sub
-                ? `<a href="${sub.link_atau_file}" target="_blank" class="block text-center px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold">Lihat File Terkirim ↗</a>`
-                : `<button onclick="bukaModalUpload('${t.id}', '${String(t.judul).replace(/'/g, "\\'")}')" class="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs">+ Kumpulkan Tugas</button>`
+                ? `<a href="${sub.link_atau_file}" target="_blank" style="display:inline-block;padding:10px 16px;background:#f1f5f9;color:#334155;border-radius:12px;font-size:12px;font-weight:700;">Lihat File Terkirim ↗</a>`
+                : `<button onclick="bukaModalUpload('${t.id}', '${String(t.judul).replace(/'/g, "\\'")}')" class="btn-primary">+ Kumpulkan Tugas</button>`
               }
             </div>
           </div>
         `;
-      }).join('') || '<p class="text-sm text-slate-400">Belum ada tugas aktif.</p>';
+      }).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada tugas aktif.</p>';
     }
 
     function bukaModalUpload(tugasId, judul) {
@@ -850,19 +1083,19 @@
         const skor = mapScore[k.id];
         const soalArr = typeof k.soal_json === 'string' ? JSON.parse(k.soal_json || '[]') : (k.soal_json || []);
         return `
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-50 text-purple-600">${soalArr.length} Soal &bull; ${k.durasi_menit} Menit</span>
-              <h3 class="font-bold text-slate-800 text-base mt-2">${k.judul}</h3>
-              <p class="text-xs text-slate-400 mt-1">Batas Pengerjaan: ${k.tanggal_berakhir}</p>
+              <span class="badge badge-purple">${soalArr.length} Soal • ${k.durasi_menit} Menit</span>
+              <h3 style="font-weight:800;font-size:16px;color:#0f172a;margin-top:8px;">${k.judul}</h3>
+              <p style="font-size:12px;color:#94a3b8;margin-top:4px;">Batas Pengerjaan: ${k.tanggal_berakhir}</p>
             </div>
             ${skor !== undefined
-              ? `<div class="p-3 bg-emerald-50 rounded-xl text-center text-xs font-bold text-emerald-700">Selesai Dikerjakan &bull; Skor Anda: ${skor}</div>`
-              : `<button onclick='mulaiKuis(${JSON.stringify(k).replace(/'/g, "\\'")})' class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-xs">Mulai Kerjakan Kuis</button>`
+              ? `<div style="padding:10px;background:#ecfdf5;border-radius:12px;text-align:center;font-size:12px;font-weight:700;color:#047857;">Selesai Dikerjakan • Skor Anda: ${skor}</div>`
+              : `<button onclick='mulaiKuis(${JSON.stringify(k).replace(/'/g, "\\'")})' class="btn-purple">Mulai Kerjakan Kuis</button>`
             }
           </div>
         `;
-      }).join('') || '<p class="text-sm text-slate-400">Belum ada kuis aktif.</p>';
+      }).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada kuis aktif.</p>';
     }
 
     function mulaiKuis(kuisObj) {
@@ -871,12 +1104,12 @@
       document.getElementById('judulKuisAktif').textContent = kuisObj.judul;
 
       document.getElementById('formJawabKuis').innerHTML = activeKuis.parsedSoal.map((s, idx) => `
-        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-          <p class="font-semibold text-sm text-slate-800">${idx + 1}. ${s.tanya}</p>
-          <div class="space-y-1.5 text-sm">
+        <div style="padding:14px;background:#f8fafc;border-radius:14px;border:1px solid #e2e8f0;">
+          <p style="font-weight:700;font-size:14px;color:#0f172a;margin-bottom:8px;">${idx + 1}. ${s.tanya}</p>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;">
             ${['A', 'B', 'C', 'D'].map(opt => `
-              <label class="flex items-center gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
-                <input type="radio" name="jawab_${idx}" value="${opt}" class="text-blue-600 w-4 h-4">
+              <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;cursor:pointer;">
+                <input type="radio" name="jawab_${idx}" value="${opt}">
                 <span><strong>${opt}.</strong> ${s.opsi[opt]}</span>
               </label>
             `).join('')}
@@ -935,18 +1168,18 @@
       const mapKuis = {}; kuisList.forEach(k => mapKuis[k.id] = k.judul);
 
       document.getElementById('listNilaiTugasSiswa').innerHTML = mySubmissions.map(s => `
-        <div class="py-2.5 flex justify-between items-center">
-          <span class="font-medium text-slate-700">${mapTugas[s.tugas_id] || 'Tugas'}</span>
-          <span class="font-bold text-blue-600">${s.nilai || 'Menunggu Nilai'}</span>
+        <div style="padding:10px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;color:#334155;">${mapTugas[s.tugas_id] || 'Tugas'}</span>
+          <span style="font-weight:800;color:#2563eb;">${s.nilai || 'Menunggu Nilai'}</span>
         </div>
-      `).join('') || '<p class="text-slate-400 py-2">Belum ada tugas yang dikumpulkan.</p>';
+      `).join('') || '<p style="color:#94a3b8;padding:8px 0;">Belum ada tugas yang dikumpulkan.</p>';
 
       document.getElementById('listNilaiKuisSiswa').innerHTML = myScores.map(n => `
-        <div class="py-2.5 flex justify-between items-center">
-          <span class="font-medium text-slate-700">${mapKuis[n.kuis_id] || 'Kuis'}</span>
-          <span class="font-bold text-purple-600">${n.skor}</span>
+        <div style="padding:10px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:600;color:#334155;">${mapKuis[n.kuis_id] || 'Kuis'}</span>
+          <span style="font-weight:800;color:#7c3aed;">${n.skor}</span>
         </div>
-      `).join('') || '<p class="text-slate-400 py-2">Belum ada kuis yang dikerjakan.</p>';
+      `).join('') || '<p style="color:#94a3b8;padding:8px 0;">Belum ada kuis yang dikerjakan.</p>';
     }
 
     // --- PENGATURAN PASSWORD ---
