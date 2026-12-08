@@ -4,7 +4,6 @@
 // =======================================================
 const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxQhFkBFk0L7jrwoJ8c9FbcCKaBVoxWncVYVVe6TvHE02GYC6zNLmBCk-L37XCbA1YNlg/exec';
 
-// Pemanggil JSONP internal untuk aksi baca/tulis standar
 function callGASRaw(action, payload = {}) {
   return new Promise((resolve, reject) => {
     const callbackName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -46,11 +45,9 @@ function callGASRaw(action, payload = {}) {
   });
 }
 
-// Fungsi utama pemanggil API Google Apps Script
 async function callGAS(action, payload = {}) {
-  // 1. Upload file ke Google Drive menggunakan POST
   if (action === 'upload_file') {
-    const rawBase64 = payload.base64Data || payload.data || '';
+    const rawBase64 = payload.base64 || payload.base64Data || payload.data || '';
     if (!rawBase64) {
       throw new Error('Data file tidak terbaca (kosong). Silakan pilih ulang file.');
     }
@@ -59,12 +56,11 @@ async function callGAS(action, payload = {}) {
     const mimeType = payload.mimeType || payload.type || 'application/octet-stream';
 
     const normalizedPayload = {
-      fileName,
-      name: fileName,
-      mimeType,
-      type: mimeType,
+      base64: rawBase64,
       base64Data: rawBase64,
-      data: rawBase64
+      data: rawBase64,
+      fileName,
+      mimeType
     };
 
     const res = await fetch(GAS_WEBAPP_URL, {
@@ -73,11 +69,7 @@ async function callGAS(action, payload = {}) {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         action: 'upload_file',
-        payload: normalizedPayload,
-        data: normalizedPayload,
-        fileName,
-        mimeType,
-        base64Data: rawBase64
+        payload: normalizedPayload
       })
     });
 
@@ -92,11 +84,9 @@ async function callGAS(action, payload = {}) {
     return result.data;
   }
 
-  // 2. Semua aksi standar (login, get_all, insert, update, delete, upsert_absensi, dll.)
   return await callGASRaw(action, payload);
 }
 
-// Helper membaca file lokal menjadi Base64 untuk diunggah ke Google Drive
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     if (!file) return reject(new Error('File belum dipilih.'));
