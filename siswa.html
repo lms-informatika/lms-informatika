@@ -30,7 +30,7 @@
     /* Sidebar */
     .sidebar {
       position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
-      width: 260px;
+      width: 265px;
       background: linear-gradient(180deg, #0b1938 0%, #0e224d 58%, #13316e 100%);
       color: #ffffff;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -91,52 +91,56 @@
       display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
     }
 
-    /* Main Content & Top Header */
+    /* Main Content & Top Header (Rapi Anti-Tumpuk) */
     .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .topbar {
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e2e8f0; padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0; padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 20; gap: 8px;
     }
     @media (min-width: 640px) { .topbar { padding: 12px 26px; } }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .btn-hamburger {
-      width: 40px; height: 40px; border-radius: 12px; background: #f1f5f9;
-      color: #334155; font-size: 18px; font-weight: 700;
+      width: 38px; height: 38px; border-radius: 11px; background: #f1f5f9;
+      color: #1e293b; font-size: 18px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .top-title { font-weight: 800; font-size: 15px; color: #1e293b; display: block; line-height: 1.1; }
-    .top-sub { font-size: 11px; color: #94a3b8; display: none; }
-    @media (min-width: 640px) { .top-sub { display: block; } }
+    .brand-header-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+    .top-title-row { display: flex; align-items: center; gap: 6px; }
+    .top-title { font-weight: 800; font-size: 15px; color: #0f172a; line-height: 1.2; white-space: nowrap; }
     .kelas-pill {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; white-space: nowrap;
+      display: inline-block; width: fit-content;
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      margin-top: 2px; white-space: nowrap;
     }
 
     .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-top {
-      font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 12px;
-      display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
+      height: 36px; min-width: 36px; padding: 0 9px; border-radius: 10px;
+      font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: 0.15s; flex-shrink: 0;
     }
     .btn-top-guide { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .btn-top-refresh { background: #f1f5f9; color: #334155; }
+    .btn-top-refresh { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
     .hide-mobile { display: none; }
     @media (min-width: 640px) { .hide-mobile { display: inline; } }
 
     .user-chip {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 7px;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px;
-      padding: 4px 10px 4px 5px;
+      padding: 3px 9px 3px 4px; max-width: 135px;
     }
+    @media (min-width: 640px) { .user-chip { max-width: 220px; padding: 4px 12px 4px 5px; } }
     .avatar-circle {
-      width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff;
-      font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .user-info { text-align: right; max-width: 95px; overflow: hidden; }
-    @media (min-width: 640px) { .user-info { max-width: 170px; } }
-    .user-name { font-size: 11px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-nisn { font-size: 10px; color: #64748b; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-info { text-align: left; min-width: 0; overflow: hidden; }
+    .user-name { font-size: 11px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-nisn { font-size: 9.5px; color: #64748b; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Main Container */
     .container { padding: 16px; max-width: 1150px; width: 100%; margin: 0 auto; flex: 1; }
@@ -156,7 +160,7 @@
       border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
       font-size: 11px; font-weight: 600; margin-bottom: 10px;
     }
-    .hero-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .hero-title { font-size: 23px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
     @media (min-width: 640px) { .hero-title { font-size: 32px; } }
     .hero-name { color: #fde68a; }
     .hero-desc { font-size: 13px; color: #dbeafe; max-width: 520px; margin-bottom: 16px; }
@@ -221,16 +225,90 @@
     /* White Panels & Grids */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 1024px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1100px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .card-box {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
-      padding: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px;
+      padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .page-title { font-size: 22px; font-weight: 800; color: #0f172a; }
-    .page-sub { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+    /* Page Banner Header (Untuk Tab Materi, Kuis, Tugas, Nilai) */
+    .page-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe; border-radius: 20px; padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .page-banner-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .page-title { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    @media (min-width: 640px) { .page-title { font-size: 22px; } }
+    .page-sub { font-size: 12.5px; color: #64748b; margin-top: 3px; }
+
+    /* Kartu Materi Elegan + Video Embed */
+    .materi-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px;
+      overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .materi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .video-embed-box {
+      position: relative; width: 100%; padding-top: 56.25%; /* Rasio 16:9 */
+      background: #0f172a; overflow: hidden;
+    }
+    .video-embed-box iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+    .doc-cover-box {
+      padding: 22px 20px;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border-bottom: 1px solid #fecdd3;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .materi-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .materi-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .materi-title { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.35; }
+    .materi-desc { font-size: 13px; color: #64748b; margin-top: 6px; line-height: 1.5; }
+    .btn-materi-action {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      font-size: 13px; font-weight: 700; transition: 0.15s;
+    }
+    .btn-materi-video { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .btn-materi-video:hover { background: #dbeafe; }
+    .btn-materi-pdf { background: #2563eb; color: #ffffff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+    .btn-materi-pdf:hover { background: #1d4ed8; }
+
+    /* Kartu Kuis & Empty State Menarik */
+    .kuis-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px;
+      overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kuis-card-top {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border-bottom: 1px solid #e9d5ff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .empty-state-box {
+      grid-column: 1 / -1;
+      background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 24px;
+      padding: 38px 22px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .empty-state-icon {
+      width: 64px; height: 64px; border-radius: 20px;
+      background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
+      margin-bottom: 4px;
+    }
 
     /* Tables */
     .table-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; overflow-x: auto; }
@@ -245,20 +323,17 @@
     }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-primary:disabled { background: #94a3b8; cursor: default; }
-    .btn-soft-blue {
-      display: block; width: 100%; text-align: center; padding: 10px;
-      background: #eff6ff; color: #1d4ed8; border-radius: 12px; font-size: 12px; font-weight: 700;
-    }
     .btn-purple {
-      width: 100%; padding: 11px; background: #7c3aed; color: #fff;
-      border-radius: 12px; font-size: 13px; font-weight: 700;
+      width: 100%; padding: 12px; background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff;
+      border-radius: 13px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
     }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-green { background: #ecfdf5; color: #047857; }
-    .badge-amber { background: #fffbeb; color: #b45309; }
-    .badge-blue { background: #eff6ff; color: #1d4ed8; }
-    .badge-rose { background: #fff1f2; color: #be123c; }
-    .badge-purple { background: #faf5ff; color: #7e22ce; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .badge-purple { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
 
     /* Form Controls */
     .form-group { margin-bottom: 14px; }
@@ -356,23 +431,22 @@
 
     <!-- KONTEN UTAMA -->
     <div class="main-area">
-      <!-- Top Header -->
+      <!-- Top Header (Rapi & Tidak Bertumpuk di HP) -->
       <header class="topbar">
         <div class="topbar-left">
-          <button onclick="toggleSidebar()" class="btn-hamburger mobile-only">☰</button>
-          <div>
+          <button onclick="toggleSidebar()" class="btn-hamburger mobile-only" aria-label="Buka Menu">☰</button>
+          <div class="brand-header-text">
             <span class="top-title">Informatika</span>
-            <span class="top-sub">Portal Belajar Siswa</span>
+            <span class="kelas-pill" id="headerKelasBadge">Kelas -</span>
           </div>
-          <span class="kelas-pill" id="headerKelasBadge">Kelas -</span>
         </div>
 
         <div class="topbar-right">
-          <button onclick="mulaiPanduanSiswa(true)" class="btn-top btn-top-guide" title="Lihat Panduan Cara Pakai">
-            ❓ <span class="hide-mobile">Panduan</span>
+          <button onclick="mulaiPanduanSiswa(true)" class="btn-top btn-top-guide" title="Panduan Pemakaian">
+            <span>❓</span><span class="hide-mobile">Panduan</span>
           </button>
-          <button onclick="refreshAllData()" id="btnRefresh" class="btn-top btn-top-refresh">
-            🔄 <span class="hide-mobile">Muat Ulang</span>
+          <button onclick="refreshAllData()" id="btnRefresh" class="btn-top btn-top-refresh" title="Muat Ulang Data">
+            <span>🔄</span><span class="hide-mobile">Muat Ulang</span>
           </button>
           <div class="user-chip">
             <div class="avatar-circle" id="avatarInitial">S</div>
@@ -517,12 +591,15 @@
 
         <!-- 2. TAB ABSENSI SISWA -->
         <section id="tab-absensi" class="section-stack hidden">
-          <div class="card-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-            <div>
-              <h1 class="page-title">Absensi Kehadiran</h1>
-              <p class="page-sub">Klik tombol Hadir pada hari jadwal pelajaran Informatika berlangsung</p>
+          <div class="page-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="page-banner-icon" style="background:linear-gradient(135deg,#10b981,#059669);">📅</div>
+              <div>
+                <h1 class="page-title">Absensi Kehadiran</h1>
+                <p class="page-sub">Catat kehadiran pada hari jadwal pelajaran Informatika berlangsung</p>
+              </div>
             </div>
-            <button onclick="absenHadirSekarang()" id="btnAbsenTab" class="btn-primary">✅ Konfirmasi Hadir Hari Ini</button>
+            <button onclick="absenHadirSekarang()" id="btnAbsenTab" class="btn-primary">✅ Hadir Hari Ini</button>
           </div>
 
           <div class="table-wrap">
@@ -539,38 +616,58 @@
           </div>
         </section>
 
-        <!-- 3. TAB MATERI PEMBELAJARAN -->
+        <!-- 3. TAB MATERI PEMBELAJARAN (DENGAN PEMUTAR VIDEO LANGSUNG) -->
         <section id="tab-materi" class="section-stack hidden">
-          <div>
-            <h1 class="page-title">Materi Pembelajaran</h1>
-            <p class="page-sub">Pelajari modul dan video pembelajaran Informatika kelas <span id="lblKelasMateri"></span></p>
+          <div class="page-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="page-banner-icon">📖</div>
+              <div>
+                <h1 class="page-title">Materi Pembelajaran</h1>
+                <p class="page-sub">Tonton video langsung atau unduh modul PDF Informatika kelas <span id="lblKelasMateri" style="font-weight:700;color:#1d4ed8;"></span></p>
+              </div>
+            </div>
           </div>
           <div id="gridMateriSiswa" class="grid-3"></div>
         </section>
 
         <!-- 4. TAB PENGUMPULAN TUGAS -->
         <section id="tab-tugas" class="section-stack hidden">
-          <div>
-            <h1 class="page-title">Pengumpulan Tugas</h1>
-            <p class="page-sub">Kumpulkan file tugas praktik (DOCX, XLSX, PDF, ZIP, Gambar) atau link Google Drive</p>
+          <div class="page-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="page-banner-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">☁️</div>
+              <div>
+                <h1 class="page-title">Pengumpulan Tugas</h1>
+                <p class="page-sub">Unggah file praktik (DOCX, XLSX, PDF, ZIP, Gambar) atau tempel link Google Drive</p>
+              </div>
+            </div>
           </div>
           <div id="listTugasSiswa" style="display:flex;flex-direction:column;gap:14px;"></div>
         </section>
 
         <!-- 5. TAB KUIS ONLINE -->
         <section id="tab-kuis" class="section-stack hidden">
-          <div>
-            <h1 class="page-title">Kuis Online</h1>
-            <p class="page-sub">Kerjakan evaluasi pilihan ganda sesuai durasi waktu yang ditentukan</p>
+          <div class="page-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="page-banner-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">✅</div>
+              <div>
+                <h1 class="page-title">Kuis Online</h1>
+                <p class="page-sub">Kerjakan evaluasi pilihan ganda sesuai durasi waktu yang ditentukan</p>
+              </div>
+            </div>
           </div>
           <div id="gridKuisSiswa" class="grid-2"></div>
         </section>
 
         <!-- 6. TAB RIWAYAT NILAI -->
         <section id="tab-nilai" class="section-stack hidden">
-          <div>
-            <h1 class="page-title">Riwayat Nilai Saya</h1>
-            <p class="page-sub">Rekap nilai tugas dan skor kuis online yang telah diselesaikan</p>
+          <div class="page-banner">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="page-banner-icon" style="background:linear-gradient(135deg,#eab308,#ca8a04);">🏆</div>
+              <div>
+                <h1 class="page-title">Riwayat Nilai Saya</h1>
+                <p class="page-sub">Rekap nilai tugas praktik dan skor kuis online yang telah diselesaikan</p>
+              </div>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -727,8 +824,8 @@
       {
         icon: '📖',
         judul: 'Langkah 2: Membuka Materi Pembelajaran',
-        deskripsi: 'Masuk ke menu <strong>Materi Pembelajaran</strong> untuk membaca modul PDF atau menonton video penjelasan materi sesuai kelasmu sebelum mulai mengerjakan tugas.',
-        tips: 'Klik tombol "Pelajari Materi ↗" pada kartu materi untuk membuka dokumen atau video secara penuh.',
+        deskripsi: 'Masuk ke menu <strong>Materi Pembelajaran</strong> untuk menonton video pembelajaran langsung di halaman ini atau mengunduh modul PDF sesuai kelasmu.',
+        tips: 'Tekan tombol Play langsung pada pemutar video di dalam kartu materi untuk mulai menonton.',
         tabTarget: 'materi'
       },
       {
@@ -756,7 +853,7 @@
         icon: '🔐',
         judul: 'Langkah 6: Ganti Password & Selesai!',
         deskripsi: 'Terakhir, buka menu <strong>Pengaturan Akun</strong> untuk mengganti password awal (<code>123</code>) menjadi password pribadimu agar akunmu aman dan tidak dipakai orang lain.',
-        tips: 'Kamu sudah siap belajar! Jika suatu saat lupa cara memakai web ini, klik tombol "❓ Panduan" di bagian atas layar.',
+        tips: 'Kamu sudah siap belajar! Jika suatu saat lupa cara memakai web ini, klik tombol "❓" di bagian atas layar.',
         tabTarget: 'pengaturan'
       }
     ];
@@ -852,7 +949,7 @@
       } catch (err) {
         alert('Gagal memuat data dari Google Sheets: ' + err.message);
       } finally {
-        btn.innerHTML = '🔄 <span class="hide-mobile">Muat Ulang</span>';
+        btn.innerHTML = '<span>🔄</span><span class="hide-mobile">Muat Ulang</span>';
         btn.disabled = false;
       }
     }
@@ -913,6 +1010,26 @@
       window.location.href = 'index.html';
     }
 
+    // --- HELPER KONVERSI URL VIDEO YOUTUBE & GOOGLE DRIVE KE EMBED ---
+    function getVideoEmbedUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return null;
+
+      // Pola YouTube (watch?v=, youtu.be/, embed/, shorts/)
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+      }
+
+      // Pola Google Drive File (/file/d/ID/view)
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+
+      return null;
+    }
+
     // --- ABSENSI ---
     function renderAbsensiSiswa(myAbsen) {
       const today = new Date().toISOString().split('T')[0];
@@ -962,26 +1079,73 @@
       await refreshAllData();
     }
 
-    // --- MATERI ---
+    // --- MATERI PEMBELAJARAN (EMBED VIDEO LANGSUNG + KARTU ELEGAN) ---
     function renderMateriSiswa(list) {
       const rev = list.slice().reverse();
       document.getElementById('dashMateriList').innerHTML = rev.slice(0, 3).map(m => `
-        <div style="padding:12px;background:#f8fafc;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <span style="font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.judul}</span>
-          <a href="${m.url_file}" target="_blank" style="font-size:12px;color:#2563eb;font-weight:700;flex-shrink:0;">Buka ↗</a>
+        <div style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span>${m.tipe === 'video' ? '🎬' : '📄'}</span>
+            <span style="font-weight:700;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.judul}</span>
+          </div>
+          <button onclick="switchTab('materi')" style="font-size:12px;color:#2563eb;font-weight:700;flex-shrink:0;">Buka →</button>
         </div>
       `).join('') || 'Belum ada materi tersedia.';
 
-      document.getElementById('gridMateriSiswa').innerHTML = rev.map(m => `
-        <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-          <div>
-            <span class="badge ${m.tipe === 'video' ? 'badge-blue' : 'badge-rose'}" style="text-transform:uppercase;">${m.tipe}</span>
-            <h3 style="font-weight:800;font-size:16px;color:#0f172a;margin-top:10px;">${m.judul}</h3>
-            <p style="font-size:12px;color:#64748b;margin-top:4px;">${m.deskripsi || ''}</p>
+      if (rev.length === 0) {
+        document.getElementById('gridMateriSiswa').innerHTML = `
+          <div class="empty-state-box">
+            <div class="empty-state-icon">📚</div>
+            <h3 style="font-size:16px;font-weight:800;color:#0f172a;">Belum Ada Materi Pembelajaran</h3>
+            <p style="font-size:13px;color:#64748b;max-width:340px;">Guru belum menambahkan modul atau video pembelajaran untuk kelasmu saat ini.</p>
           </div>
-          <a href="${m.url_file}" target="_blank" class="btn-soft-blue">Pelajari Materi ↗</a>
-        </div>
-      `).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada materi untuk kelas Anda.</p>';
+        `;
+        return;
+      }
+
+      document.getElementById('gridMateriSiswa').innerHTML = rev.map(m => {
+        const embedUrl = m.tipe === 'video' ? getVideoEmbedUrl(m.url_file) : null;
+
+        const mediaHeaderHtml = embedUrl
+          ? `<div class="video-embed-box">
+               <iframe src="${embedUrl}" title="${m.judul}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+             </div>`
+          : `<div class="doc-cover-box" style="${m.tipe === 'video' ? 'background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe;' : ''}">
+               <div style="display:flex;align-items:center;gap:12px;">
+                 <div style="width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+                   ${m.tipe === 'video' ? '🎬' : '📑'}
+                 </div>
+                 <div>
+                   <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:${m.tipe === 'video' ? '#1d4ed8' : '#be123c'};">
+                     ${m.tipe === 'video' ? 'Video Pembelajaran' : 'Modul Dokumen PDF'}
+                   </span>
+                   <p style="font-size:11px;color:#64748b;">Kelas ${m.kelas_target}</p>
+                 </div>
+               </div>
+             </div>`;
+
+        return `
+          <article class="materi-card">
+            ${mediaHeaderHtml}
+            <div class="materi-body">
+              <div>
+                <div class="materi-meta">
+                  <span class="badge ${m.tipe === 'video' ? 'badge-blue' : 'badge-rose'}" style="text-transform:uppercase;">
+                    ${m.tipe === 'video' ? '▶ VIDEO' : '📄 MODUL PDF'}
+                  </span>
+                  <span style="font-size:11px;font-weight:600;color:#64748b;">Kelas ${m.kelas_target}</span>
+                </div>
+                <h3 class="materi-title">${m.judul}</h3>
+                <p class="materi-desc">${m.deskripsi || 'Simak materi pembelajaran ini dengan saksama.'}</p>
+              </div>
+              <a href="${m.url_file}" target="_blank" class="btn-materi-action ${m.tipe === 'video' ? 'btn-materi-video' : 'btn-materi-pdf'}">
+                <span>${m.tipe === 'video' ? 'Buka di YouTube / Layar Penuh' : 'Buka & Unduh Modul PDF'}</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     // --- PENGUMPULAN TUGAS ---
@@ -990,30 +1154,41 @@
       const mapSub = {};
       mySubmissions.forEach(s => mapSub[s.tugas_id] = s);
 
+      if (tugasList.length === 0) {
+        document.getElementById('listTugasSiswa').innerHTML = `
+          <div class="empty-state-box">
+            <div class="empty-state-icon">☁️</div>
+            <h3 style="font-size:16px;font-weight:800;color:#0f172a;">Belum Ada Tugas Aktif</h3>
+            <p style="font-size:13px;color:#64748b;max-width:340px;">Saat ini belum ada tugas praktik yang perlu dikumpulkan.</p>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById('listTugasSiswa').innerHTML = tugasList.slice().reverse().map(t => {
         const sub = mapSub[t.id];
         return `
           <div class="card-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
             <div style="flex:1;min-width:220px;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
                 <h3 style="font-weight:800;font-size:16px;color:#0f172a;">${t.judul}</h3>
                 ${sub
-                  ? `<span class="badge badge-green">Sudah Dikumpulkan ${sub.nilai ? '(Nilai: ' + sub.nilai + ')' : ''}</span>`
-                  : `<span class="badge badge-amber">Belum Dikumpulkan</span>`
+                  ? `<span class="badge badge-green">✔️ Sudah Dikumpulkan ${sub.nilai ? '• Nilai: ' + sub.nilai : ''}</span>`
+                  : `<span class="badge badge-amber">⏳ Belum Dikumpulkan</span>`
                 }
               </div>
-              <p style="font-size:13px;color:#475569;">${t.instruksi}</p>
-              <p style="font-size:12px;color:#e11d48;font-weight:700;margin-top:4px;">Batas Waktu: ${t.deadline}</p>
+              <p style="font-size:13px;color:#475569;line-height:1.5;">${t.instruksi}</p>
+              <p style="font-size:12px;color:#e11d48;font-weight:700;margin-top:6px;">📅 Batas Waktu: ${t.deadline}</p>
             </div>
             <div>
               ${sub
-                ? `<a href="${sub.link_atau_file}" target="_blank" style="display:inline-block;padding:10px 16px;background:#f1f5f9;color:#334155;border-radius:12px;font-size:12px;font-weight:700;">Lihat File Terkirim ↗</a>`
+                ? `<a href="${sub.link_atau_file}" target="_blank" style="display:inline-block;padding:10px 16px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;border-radius:12px;font-size:12px;font-weight:700;">Lihat File Terkirim ↗</a>`
                 : `<button onclick="bukaModalUpload('${t.id}', '${String(t.judul).replace(/'/g, "\\'")}')" class="btn-primary">+ Kumpulkan Tugas</button>`
               }
             </div>
           </div>
         `;
-      }).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada tugas aktif.</p>';
+      }).join('');
     }
 
     function bukaModalUpload(tugasId, judul) {
@@ -1079,23 +1254,39 @@
       const mapScore = {};
       myScores.forEach(s => mapScore[s.kuis_id] = s.skor);
 
+      if (kuisList.length === 0) {
+        document.getElementById('gridKuisSiswa').innerHTML = `
+          <div class="empty-state-box">
+            <div class="empty-state-icon">📝</div>
+            <h3 style="font-size:16px;font-weight:800;color:#0f172a;">Belum Ada Kuis Online Aktif</h3>
+            <p style="font-size:13px;color:#64748b;max-width:360px;">Kuis pilihan ganda akan muncul di sini saat jadwal evaluasi dimulai oleh Guru Informatika.</p>
+          </div>
+        `;
+        return;
+      }
+
       document.getElementById('gridKuisSiswa').innerHTML = kuisList.slice().reverse().map(k => {
         const skor = mapScore[k.id];
         const soalArr = typeof k.soal_json === 'string' ? JSON.parse(k.soal_json || '[]') : (k.soal_json || []);
         return `
-          <div class="card-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-            <div>
-              <span class="badge badge-purple">${soalArr.length} Soal • ${k.durasi_menit} Menit</span>
-              <h3 style="font-weight:800;font-size:16px;color:#0f172a;margin-top:8px;">${k.judul}</h3>
-              <p style="font-size:12px;color:#94a3b8;margin-top:4px;">Batas Pengerjaan: ${k.tanggal_berakhir}</p>
+          <div class="kuis-card">
+            <div class="kuis-card-top">
+              <span class="badge badge-purple">📝 ${soalArr.length} Butir Soal</span>
+              <span class="badge badge-blue">⏱️ ${k.durasi_menit} Menit</span>
             </div>
-            ${skor !== undefined
-              ? `<div style="padding:10px;background:#ecfdf5;border-radius:12px;text-align:center;font-size:12px;font-weight:700;color:#047857;">Selesai Dikerjakan • Skor Anda: ${skor}</div>`
-              : `<button onclick='mulaiKuis(${JSON.stringify(k).replace(/'/g, "\\'")})' class="btn-purple">Mulai Kerjakan Kuis</button>`
-            }
+            <div style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;flex:1;">
+              <div>
+                <h3 style="font-weight:800;font-size:17px;color:#0f172a;">${k.judul}</h3>
+                <p style="font-size:12px;color:#64748b;margin-top:5px;">📅 Batas Pengerjaan: <strong>${k.tanggal_berakhir}</strong></p>
+              </div>
+              ${skor !== undefined
+                ? `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:13px;text-align:center;font-size:13px;font-weight:800;color:#047857;">🎉 Selesai Dikerjakan • Skor Anda: ${skor}</div>`
+                : `<button onclick='mulaiKuis(${JSON.stringify(k).replace(/'/g, "\\'")})' class="btn-purple">Mulai Kerjakan Kuis →</button>`
+              }
+            </div>
           </div>
         `;
-      }).join('') || '<p style="font-size:13px;color:#94a3b8;">Belum ada kuis aktif.</p>';
+      }).join('');
     }
 
     function mulaiKuis(kuisObj) {
