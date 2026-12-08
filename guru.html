@@ -24,15 +24,15 @@
     }
   </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 overflow-x-hidden">
 
   <!-- Overlay Mobile Sidebar -->
   <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
   <div class="min-h-screen flex">
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 sidebar-bg text-white flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 relative overflow-hidden">
-      <div class="relative z-10">
+    <!-- SIDEBAR (Fixed di HP agar tidak menggencet konten) -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 sidebar-bg text-white flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0 overflow-y-auto">
+      <div>
         <!-- Brand -->
         <div class="px-5 py-5 flex items-center justify-between border-b border-white/10">
           <div class="flex items-center gap-3">
@@ -44,7 +44,7 @@
               <span class="text-[11px] text-blue-200/80 font-medium">Kelas 7.1–7.2 &amp; 8.1–8.11</span>
             </div>
           </div>
-          <button onclick="toggleSidebar()" class="lg:hidden text-slate-300 hover:text-white text-lg">✕</button>
+          <button onclick="toggleSidebar()" class="lg:hidden w-8 h-8 rounded-lg bg-white/10 text-slate-200 hover:text-white flex items-center justify-center text-sm">✕</button>
         </div>
 
         <!-- Menu Navigasi -->
@@ -87,7 +87,7 @@
       </div>
 
       <!-- Ilustrasi Bawah Sidebar -->
-      <div class="relative z-10 p-4 pt-6 pointer-events-none select-none">
+      <div class="p-4 pt-6 pointer-events-none select-none">
         <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5 flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-2xl shrink-0">
             📚
@@ -101,56 +101,56 @@
     </aside>
 
     <!-- KONTEN UTAMA -->
-    <div class="flex-1 flex flex-col min-w-0">
+    <div class="flex-1 flex flex-col min-w-0 w-full">
       <!-- Top Header -->
-      <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-5 md:px-7 py-3.5 flex items-center justify-between sticky top-0 z-20">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold">☰</button>
-          <div class="flex items-center gap-2.5">
+      <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-7 py-3 flex items-center justify-between sticky top-0 z-20 gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold shrink-0">☰</button>
+          <div class="flex items-center gap-2 min-w-0">
             <span class="text-xl hidden sm:inline">🎓</span>
-            <div>
-              <span class="font-extrabold text-sm md:text-base text-slate-800 block leading-tight">Informatika</span>
+            <div class="truncate">
+              <span class="font-extrabold text-sm md:text-base text-slate-800 block leading-tight truncate">Informatika</span>
               <span class="text-[11px] text-slate-400 hidden sm:block">Kelas 7.1, 7.2 &amp; 8.1–8.11</span>
             </div>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hidden md:inline-block">Google Sheets DB</span>
+          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hidden md:inline-block shrink-0">Google Sheets DB</span>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <button onclick="refreshAllData()" id="btnRefresh" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔄 Muat Ulang</button>
-          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-full pl-1.5 pr-3 py-1">
-            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs" id="avatarInitial">G</div>
-            <div class="text-right leading-tight">
-              <p class="text-xs font-bold text-slate-800" id="headerGuruName">Guru Informatika</p>
-              <p class="text-[10px] text-slate-500"><span id="headerTotalSiswa">0</span> Total Siswa</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="refreshAllData()" id="btnRefresh" class="text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">🔄 <span class="hidden sm:inline">Muat Ulang</span></button>
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-full pl-1.5 pr-2.5 sm:pr-3 py-1">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs shrink-0" id="avatarInitial">G</div>
+            <div class="text-right leading-tight max-w-[100px] sm:max-w-[180px]">
+              <p class="text-xs font-bold text-slate-800 truncate" id="headerGuruName">Guru Informatika</p>
+              <p class="text-[10px] text-slate-500 truncate"><span id="headerTotalSiswa">0</span> Total Siswa</p>
             </div>
           </div>
         </div>
       </header>
 
       <!-- Area Tab Dinamis -->
-      <main class="p-5 md:p-7 max-w-7xl w-full mx-auto space-y-6 flex-1">
+      <main class="p-4 sm:p-6 md:p-7 max-w-7xl w-full mx-auto space-y-6 flex-1">
 
         <!-- 1. TAB DASHBOARD -->
         <section id="tab-dashboard" class="space-y-6">
           <!-- Banner Hero Sambutan -->
-          <div class="hero-banner rounded-3xl p-6 md:p-8 text-white shadow-lg shadow-blue-900/10 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-            <div class="space-y-3 max-w-xl relative z-10">
+          <div class="hero-banner rounded-3xl p-5 sm:p-7 md:p-8 text-white shadow-lg shadow-blue-900/10 flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
+            <div class="space-y-3 max-w-xl relative z-10 w-full">
               <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
                 Selamat Datang,<br><span id="welcomeGuruName">Guru Informatika</span>!
               </h1>
-              <p class="text-blue-100 text-sm md:text-base leading-relaxed">
+              <p class="text-blue-100 text-xs sm:text-sm md:text-base leading-relaxed">
                 Mari wujudkan pembelajaran Informatika kelas 7.1–7.2 dan 8.1–8.11 yang lebih interaktif, terstruktur, dan menyenangkan.
               </p>
-              <div class="pt-1 flex flex-wrap items-center gap-3">
-                <button onclick="switchTab('absensi')" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <button onclick="switchTab('absensi')" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
                   <span>Mulai Mengajar</span> <span>→</span>
                 </button>
-                <button onclick="switchTab('nilai')" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+                <button onclick="switchTab('nilai')" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
                   Rekap Nilai Kelas
                 </button>
               </div>
-              <div class="flex items-center gap-1.5 pt-2">
+              <div class="flex items-center gap-1.5 pt-1">
                 <span class="w-4 h-1.5 rounded-full bg-white"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
@@ -158,9 +158,9 @@
             </div>
 
             <!-- Ilustrasi Kanan Banner -->
-            <div class="relative z-10 flex items-center justify-center shrink-0">
-              <div class="w-40 h-32 sm:w-48 sm:h-36 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex flex-col items-center justify-center shadow-inner">
-                <div class="text-4xl sm:text-5xl mb-1">🎓💻</div>
+            <div class="relative z-10 hidden sm:flex items-center justify-center shrink-0">
+              <div class="w-40 h-32 md:w-48 md:h-36 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex flex-col items-center justify-center shadow-inner">
+                <div class="text-4xl md:text-5xl mb-1">🎓💻</div>
                 <div class="flex items-center gap-1.5 text-xl">
                   <span>📘</span><span>📗</span><span>📙</span>
                 </div>
@@ -169,117 +169,117 @@
           </div>
 
           <!-- Ringkasan Data -->
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
                 <span class="text-blue-600">📊</span> Ringkasan Data
               </h2>
-              <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shadow-2xs">
-                📅 Kelas Diampu: 13 Kelas
+              <span class="text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 shadow-2xs shrink-0">
+                📅 13 Kelas
               </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               <!-- Total Siswa -->
-              <div onclick="switchTab('siswa')" class="cursor-pointer bg-gradient-to-br from-blue-50 via-blue-50/70 to-indigo-100/60 border border-blue-200/70 rounded-2xl p-5 flex items-center justify-between hover:shadow-md transition">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md shadow-blue-600/25">👥</div>
-                  <div>
-                    <p class="text-3xl font-extrabold text-slate-800 leading-none" id="statTotalSiswa">0</p>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">Total Siswa</p>
-                  </div>
+              <div onclick="switchTab('siswa')" class="cursor-pointer bg-gradient-to-br from-blue-50 via-blue-50/70 to-indigo-100/60 border border-blue-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-blue-600/25">👥</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">↑ Aktif</span>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">↑ Aktif</span>
+                <div class="pt-1">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-none" id="statTotalSiswa">0</p>
+                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Total Siswa</p>
+                </div>
               </div>
 
               <!-- Total Materi -->
-              <div onclick="switchTab('materi')" class="cursor-pointer bg-gradient-to-br from-emerald-50 via-emerald-50/70 to-teal-100/60 border border-emerald-200/70 rounded-2xl p-5 flex items-center justify-between hover:shadow-md transition">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-500/25">📖</div>
-                  <div>
-                    <p class="text-3xl font-extrabold text-slate-800 leading-none" id="statTotalMateri">0</p>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">Total Materi</p>
-                  </div>
+              <div onclick="switchTab('materi')" class="cursor-pointer bg-gradient-to-br from-emerald-50 via-emerald-50/70 to-teal-100/60 border border-emerald-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-emerald-500/25">📖</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Materi</span>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Materi</span>
+                <div class="pt-1">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-none" id="statTotalMateri">0</p>
+                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Total Materi</p>
+                </div>
               </div>
 
               <!-- Tugas Aktif -->
-              <div onclick="switchTab('tugas')" class="cursor-pointer bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/60 border border-amber-200/70 rounded-2xl p-5 flex items-center justify-between hover:shadow-md transition">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-md shadow-amber-500/25">☁️</div>
-                  <div>
-                    <p class="text-3xl font-extrabold text-slate-800 leading-none" id="statTotalTugas">0</p>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">Tugas Aktif</p>
-                  </div>
+              <div onclick="switchTab('tugas')" class="cursor-pointer bg-gradient-to-br from-amber-50 via-orange-50/70 to-amber-100/60 border border-amber-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-amber-500/25">☁️</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Tugas</span>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Tugas</span>
+                <div class="pt-1">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-none" id="statTotalTugas">0</p>
+                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Tugas Aktif</p>
+                </div>
               </div>
 
               <!-- Kuis Aktif -->
-              <div onclick="switchTab('kuis')" class="cursor-pointer bg-gradient-to-br from-purple-50 via-purple-50/70 to-fuchsia-100/60 border border-purple-200/70 rounded-2xl p-5 flex items-center justify-between hover:shadow-md transition">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl shadow-md shadow-purple-600/25">🏆</div>
-                  <div>
-                    <p class="text-3xl font-extrabold text-slate-800 leading-none" id="statTotalKuis">0</p>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">Kuis Aktif</p>
-                  </div>
+              <div onclick="switchTab('kuis')" class="cursor-pointer bg-gradient-to-br from-purple-50 via-purple-50/70 to-fuchsia-100/60 border border-purple-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg sm:text-xl shadow-md shadow-purple-600/25">🏆</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Kuis</span>
                 </div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">Kuis</span>
+                <div class="pt-1">
+                  <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-none" id="statTotalKuis">0</p>
+                  <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1">Kuis Aktif</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Grafik Kehadiran (7 Hari / Hari Ini) -->
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
+          <!-- Grafik Kehadiran -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
                 <span class="text-blue-600">📊</span> Grafik Kehadiran Siswa
               </h3>
-              <select id="modeGrafikAbsensi" onchange="renderGrafikAbsensi()" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+              <select id="modeGrafikAbsensi" onchange="renderGrafikAbsensi()" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 w-full sm:w-auto">
                 <option value="7hari">7 Hari Terakhir (Sen - Sab)</option>
                 <option value="hariini">Hari Ini Saja</option>
               </select>
             </div>
-            <div class="w-full h-72">
+            <div class="w-full h-64 sm:h-72">
               <canvas id="chartAbsensiHariIni"></canvas>
             </div>
           </div>
 
           <!-- Menu Cepat -->
-          <div class="space-y-3.5">
+          <div class="space-y-3">
             <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-2">
               <span class="text-amber-500">⚡</span> Menu Cepat
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button onclick="switchTab('materi')" class="bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/70 rounded-2xl p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-xs">📖</div>
-                  <span class="font-bold text-sm text-slate-800">Materi Pembelajaran</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <button onclick="switchTab('materi')" class="bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">📖</div>
+                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Materi Belajar</span>
                 </div>
                 <span class="text-blue-600 font-bold group-hover:translate-x-1 transition">›</span>
               </button>
 
-              <button onclick="switchTab('tugas')" class="bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/70 rounded-2xl p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-xs">☁️</div>
-                  <span class="font-bold text-sm text-slate-800">Pengumpulan Tugas</span>
+              <button onclick="switchTab('tugas')" class="bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">☁️</div>
+                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Kumpul Tugas</span>
                 </div>
                 <span class="text-emerald-600 font-bold group-hover:translate-x-1 transition">›</span>
               </button>
 
-              <button onclick="switchTab('kuis')" class="bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/70 rounded-2xl p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg shadow-xs">✅</div>
-                  <span class="font-bold text-sm text-slate-800">Kuis Online</span>
+              <button onclick="switchTab('kuis')" class="bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">✅</div>
+                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Kuis Online</span>
                 </div>
                 <span class="text-purple-600 font-bold group-hover:translate-x-1 transition">›</span>
               </button>
 
-              <button onclick="switchTab('siswa')" class="bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/70 rounded-2xl p-4 flex items-center justify-between text-left transition group">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-xs">👥</div>
-                  <span class="font-bold text-sm text-slate-800">Data Siswa</span>
+              <button onclick="switchTab('siswa')" class="bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/70 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between text-left transition group">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base sm:text-lg shadow-xs shrink-0">👥</div>
+                  <span class="font-bold text-xs sm:text-sm text-slate-800 leading-tight">Data Siswa</span>
                 </div>
                 <span class="text-amber-600 font-bold group-hover:translate-x-1 transition">›</span>
               </button>
@@ -287,7 +287,7 @@
           </div>
 
           <!-- Ringkasan Tugas & Kuis Terbaru -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
               <div class="flex items-center justify-between mb-3">
                 <h3 class="font-bold text-slate-800">☁️ Tugas Terbaru</h3>
@@ -310,10 +310,10 @@
         <section id="tab-siswa" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Data Siswa</h1>
-              <p class="text-slate-500 text-sm">Kelola akun siswa kelas 7.1, 7.2, dan 8.1–8.11</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Data Siswa</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Kelola akun siswa kelas 7.1, 7.2, dan 8.1–8.11</p>
             </div>
-            <button onclick="openModal('modalTambahSiswa')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs">+ Tambah Siswa</button>
+            <button onclick="openModal('modalTambahSiswa')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs w-full sm:w-auto">+ Tambah Siswa</button>
           </div>
 
           <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row gap-3">
@@ -327,11 +327,11 @@
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th class="px-5 py-3.5">No</th>
-                  <th class="px-5 py-3.5">NISN</th>
-                  <th class="px-5 py-3.5">Nama Lengkap</th>
-                  <th class="px-5 py-3.5">Kelas</th>
-                  <th class="px-5 py-3.5 text-right">Aksi</th>
+                  <th class="px-4 sm:px-5 py-3.5">No</th>
+                  <th class="px-4 sm:px-5 py-3.5">NISN</th>
+                  <th class="px-4 sm:px-5 py-3.5">Nama Lengkap</th>
+                  <th class="px-4 sm:px-5 py-3.5">Kelas</th>
+                  <th class="px-4 sm:px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="tabelSiswaBody" class="divide-y divide-slate-100"></tbody>
@@ -343,12 +343,12 @@
         <section id="tab-absensi" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Rekap Absensi</h1>
-              <p class="text-slate-500 text-sm">Pantau dan ubah status kehadiran siswa per tanggal dan kelas</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Rekap Absensi</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Pantau dan ubah status kehadiran siswa per tanggal dan kelas</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <input type="date" id="absensiTanggal" onchange="renderAbsensi()" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium">
-              <select id="absensiKelas" onchange="renderAbsensi()" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium"></select>
+              <input type="date" id="absensiTanggal" onchange="renderAbsensi()" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium flex-1 sm:flex-none">
+              <select id="absensiKelas" onchange="renderAbsensi()" class="px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm font-medium flex-1 sm:flex-none"></select>
             </div>
           </div>
 
@@ -356,11 +356,11 @@
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th class="px-5 py-3.5">No</th>
-                  <th class="px-5 py-3.5">NISN</th>
-                  <th class="px-5 py-3.5">Nama Siswa</th>
-                  <th class="px-5 py-3.5">Status</th>
-                  <th class="px-5 py-3.5 text-right">Ubah Kehadiran</th>
+                  <th class="px-4 sm:px-5 py-3.5">No</th>
+                  <th class="px-4 sm:px-5 py-3.5">NISN</th>
+                  <th class="px-4 sm:px-5 py-3.5">Nama Siswa</th>
+                  <th class="px-4 sm:px-5 py-3.5">Status</th>
+                  <th class="px-4 sm:px-5 py-3.5 text-right">Ubah Kehadiran</th>
                 </tr>
               </thead>
               <tbody id="tabelAbsensiBody" class="divide-y divide-slate-100"></tbody>
@@ -372,33 +372,33 @@
         <section id="tab-materi" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Materi Pembelajaran</h1>
-              <p class="text-slate-500 text-sm">Bagikan materi video pembelajaran atau dokumen PDF ke siswa</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Materi Pembelajaran</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Bagikan materi video pembelajaran atau dokumen PDF ke siswa</p>
             </div>
-            <button onclick="openModal('modalTambahMateri')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs">+ Tambah Materi</button>
+            <button onclick="openModal('modalTambahMateri')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs w-full sm:w-auto">+ Tambah Materi</button>
           </div>
 
-          <div id="gridMateri" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+          <div id="gridMateri" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </section>
 
         <!-- 5. TAB PENGUMPULAN TUGAS -->
         <section id="tab-tugas" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Pengumpulan Tugas</h1>
-              <p class="text-slate-500 text-sm">Buat tugas, beri nilai, atau reset kiriman siswa yang salah mengunggah file</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Pengumpulan Tugas</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Buat tugas, beri nilai, atau reset kiriman siswa yang salah mengunggah file</p>
             </div>
-            <button onclick="openModal('modalTambahTugas')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs">+ Buat Tugas Baru</button>
+            <button onclick="openModal('modalTambahTugas')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs w-full sm:w-auto">+ Buat Tugas Baru</button>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200/80 overflow-x-auto shadow-xs">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th class="px-5 py-3.5">Judul Tugas</th>
-                  <th class="px-5 py-3.5">Target Kelas</th>
-                  <th class="px-5 py-3.5">Deadline</th>
-                  <th class="px-5 py-3.5 text-right">Aksi</th>
+                  <th class="px-4 sm:px-5 py-3.5">Judul Tugas</th>
+                  <th class="px-4 sm:px-5 py-3.5">Target Kelas</th>
+                  <th class="px-4 sm:px-5 py-3.5">Deadline</th>
+                  <th class="px-4 sm:px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="tabelTugasBody" class="divide-y divide-slate-100"></tbody>
@@ -410,34 +410,34 @@
         <section id="tab-kuis" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Kuis Online</h1>
-              <p class="text-slate-500 text-sm">Buat kuis pilihan ganda dan reset nilai siswa jika perlu mengulang</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Kuis Online</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Buat kuis pilihan ganda dan reset nilai siswa jika perlu mengulang</p>
             </div>
-            <button onclick="openModal('modalTambahKuis')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs">+ Buat Kuis Baru</button>
+            <button onclick="openModal('modalTambahKuis')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xs w-full sm:w-auto">+ Buat Kuis Baru</button>
           </div>
 
-          <div id="gridKuis" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+          <div id="gridKuis" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
         </section>
 
         <!-- 7. TAB REKAP NILAI PER KELAS -->
         <section id="tab-nilai" class="hidden space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Rekap Nilai &amp; Monitoring Tugas Per Kelas</h1>
-              <p class="text-slate-500 text-sm">Sel berwarna <span class="text-rose-600 font-bold">merah (BELUM)</span> menandakan siswa belum mengumpulkan tugas tersebut.</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Rekap Nilai &amp; Monitoring Tugas Per Kelas</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Sel berwarna <span class="text-rose-600 font-bold">merah (BELUM)</span> menandakan siswa belum mengumpulkan tugas tersebut.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <select id="rekapKelasSelect" onchange="renderRekapNilai()" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-2xs"></select>
-              <button onclick="exportRekapExcel()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold shadow-2xs flex items-center gap-1.5">
-                <span>📊</span> Download Excel
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="rekapKelasSelect" onchange="renderRekapNilai()" class="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-2xs"></select>
+              <button onclick="exportRekapExcel()" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-2xs flex items-center gap-1.5">
+                <span>📊</span> Excel
               </button>
-              <button onclick="exportRekapPDF()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold shadow-2xs flex items-center gap-1.5">
-                <span>📄</span> Download PDF
+              <button onclick="exportRekapPDF()" class="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-2xs flex items-center gap-1.5">
+                <span>📄</span> PDF
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex items-center justify-between">
               <div>
                 <p class="text-xs text-slate-500 font-medium">Jumlah Siswa Kelas <span id="lblKelasTerpilih">7.1</span></p>
@@ -473,19 +473,19 @@
         <section id="tab-portal" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-800">Daftar Akun Login Per Kelas (Gambar PNG)</h1>
-              <p class="text-slate-500 text-sm">Pilih kelas (7.1, 7.2, atau 8.1–8.11), lalu unduh gambar daftar Username &amp; Password untuk dibagikan ke grup kelas</p>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Daftar Akun Login Per Kelas (PNG)</h1>
+              <p class="text-slate-500 text-xs sm:text-sm">Pilih kelas (7.1, 7.2, atau 8.1–8.11), lalu unduh gambar daftar Username &amp; Password untuk dibagikan ke grup kelas</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <select id="portalKelasSelect" onchange="renderKartuLoginKelas()" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 shadow-2xs"></select>
-              <button onclick="downloadPortalGambar()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-2xs flex items-center gap-2">
+              <button onclick="downloadPortalGambar()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-2xs flex items-center gap-2">
                 <span>🖼️</span> Download Gambar Kelas <span id="btnLblKelas">7.1</span>
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
               <h3 class="font-bold text-slate-800">✏️ Pengaturan Teks Gambar</h3>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Sekolah</label>
@@ -493,7 +493,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Link Website LMS</label>
-                <input type="text" id="portalUrlInput" oninput="renderKartuLoginKelas()" placeholder="https://ldbmetoy8-ops.github.io/lms-informatika/" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm font-mono">
+                <input type="text" id="portalUrlInput" oninput="renderKartuLoginKelas()" placeholder="https://lms-informatika.github.io/" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm font-mono">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Catatan Bawah</label>
@@ -501,21 +501,21 @@
               </div>
             </div>
 
-            <div class="lg:col-span-8 flex justify-center">
-              <div id="kartuPortalSiswa" class="w-full max-w-2xl bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                <div class="bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#2563eb] text-white px-6 py-5 flex items-center justify-between">
+            <div class="lg:col-span-8 overflow-x-auto">
+              <div id="kartuPortalSiswa" class="min-w-[540px] max-w-2xl mx-auto bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+                <div class="bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#2563eb] text-white px-6 py-5 flex items-center justify-between gap-4">
                   <div>
                     <p class="text-[11px] font-bold tracking-widest uppercase text-blue-200" id="prevPortalSekolah">SMP NEGERI 1 SUKARESMI</p>
-                    <h2 class="text-xl font-extrabold tracking-tight mt-0.5">DAFTAR AKUN LOGIN LMS INFORMATIKA</h2>
-                    <p class="text-xs text-blue-100 mt-1">Link Akses: <span class="font-mono font-bold underline" id="prevPortalUrl">https://ldbmetoy8-ops.github.io/lms-informatika/</span></p>
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">DAFTAR AKUN LOGIN LMS INFORMATIKA</h2>
+                    <p class="text-xs text-blue-100 mt-1">Link Akses: <span class="font-mono font-bold underline" id="prevPortalUrl">https://lms-informatika.github.io/</span></p>
                   </div>
-                  <div class="bg-white text-blue-900 px-4 py-2 rounded-xl text-center shadow-sm">
+                  <div class="bg-white text-blue-900 px-4 py-2 rounded-xl text-center shadow-sm shrink-0">
                     <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">KELAS</p>
                     <p class="text-xl font-extrabold leading-tight" id="prevPortalKelasBadge">7.1</p>
                   </div>
                 </div>
 
-                <div class="p-5">
+                <div class="p-4 sm:p-5">
                   <table class="w-full text-xs text-left border-collapse">
                     <thead>
                       <tr class="bg-slate-100 text-slate-700 border-y border-slate-300">
@@ -529,9 +529,9 @@
                   </table>
                 </div>
 
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 gap-2">
                   <span id="prevPortalCatatan">Gunakan NISN sebagai Username. Segera ganti password setelah login.</span>
-                  <span class="font-bold text-slate-600">Mapel Informatika</span>
+                  <span class="font-bold text-slate-600 shrink-0">Mapel Informatika</span>
                 </div>
               </div>
             </div>
@@ -541,8 +541,8 @@
         <!-- 9. TAB PENGATURAN -->
         <section id="tab-pengaturan" class="hidden space-y-6 max-w-xl">
           <div>
-            <h1 class="text-2xl font-extrabold text-slate-800">Pengaturan Akun Guru</h1>
-            <p class="text-slate-500 text-sm">Perbarui nama tampilan, username login, atau password Anda</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Pengaturan Akun Guru</h1>
+            <p class="text-slate-500 text-xs sm:text-sm">Perbarui nama tampilan, username login, atau password Anda</p>
           </div>
 
           <form id="formPengaturanGuru" class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
@@ -558,14 +558,14 @@
               <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password Baru (Kosongkan jika tetap)</label>
               <input type="password" id="setPasswordGuru" placeholder="••••••••" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm">
             </div>
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Perubahan</button>
+            <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Perubahan</button>
           </form>
         </section>
 
       </main>
 
       <!-- Footer Bawah -->
-      <footer class="px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60">
+      <footer class="px-5 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 bg-white/60">
         <p>© 2026 <strong class="text-slate-700">Informatika.</strong> Belajar, Berkarya, dan Berinovasi.</p>
         <p class="font-semibold text-slate-600">❤️ SMP Negeri 1 Sukaresmi</p>
       </footer>
@@ -676,13 +676,13 @@
 
   <!-- MODAL LIHAT PENGUMPULAN, PENILAIAN & RESET KIRIMAN TUGAS -->
   <div id="modalLihatKiriman" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 gap-2">
         <div>
-          <h3 class="font-bold text-lg text-slate-800" id="judulModalKiriman">Daftar Pengumpulan Tugas</h3>
+          <h3 class="font-bold text-base sm:text-lg text-slate-800" id="judulModalKiriman">Daftar Pengumpulan Tugas</h3>
           <p class="text-xs text-slate-500">Klik <strong>Reset</strong> untuk menghapus kiriman siswa yang salah mengunggah agar bisa upload ulang.</p>
         </div>
-        <button onclick="closeModal('modalLihatKiriman')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+        <button onclick="closeModal('modalLihatKiriman')" class="text-slate-400 hover:text-slate-700 font-bold text-lg shrink-0">✕</button>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
@@ -703,13 +703,13 @@
 
   <!-- MODAL RIWAYAT & RESET NILAI KUIS SISWA -->
   <div id="modalNilaiKuis" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 gap-2">
         <div>
-          <h3 class="font-bold text-lg text-slate-800" id="judulModalNilaiKuis">Riwayat Nilai Kuis</h3>
+          <h3 class="font-bold text-base sm:text-lg text-slate-800" id="judulModalNilaiKuis">Riwayat Nilai Kuis</h3>
           <p class="text-xs text-slate-500">Klik <strong>Reset</strong> untuk menghapus nilai siswa agar dapat mengerjakan kuis ulang.</p>
         </div>
-        <button onclick="closeModal('modalNilaiKuis')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+        <button onclick="closeModal('modalNilaiKuis')" class="text-slate-400 hover:text-slate-700 font-bold text-lg shrink-0">✕</button>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
@@ -730,7 +730,7 @@
 
   <!-- MODAL TAMBAH KUIS -->
   <div id="modalTambahKuis" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 my-8">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 my-8">
       <h3 class="font-bold text-lg">Buat Kuis Online Baru</h3>
       <form id="formTambahKuis" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -774,7 +774,6 @@
       window.location.href = 'index.html';
     }
 
-    // Kelas yang Anda ampu: 7.1, 7.2, dan 8.1 - 8.11
     const daftarKelas = [
       '7.1', '7.2',
       '8.1', '8.2', '8.3', '8.4', '8.5', '8.6', '8.7', '8.8', '8.9', '8.10', '8.11'
@@ -821,8 +820,8 @@
 
       const currentOrigin = window.location.origin;
       const defaultPortalUrl = currentOrigin.includes('127.0.0.1') || currentOrigin.includes('localhost')
-        ? 'https://ldbmetoy8-ops.github.io/lms-informatika/'
-        : currentOrigin + '/lms-informatika/';
+        ? 'https://lms-informatika.github.io/'
+        : currentOrigin + '/';
       document.getElementById('portalUrlInput').value = defaultPortalUrl;
 
       await refreshAllData();
@@ -830,7 +829,7 @@
 
     async function refreshAllData() {
       const btn = document.getElementById('btnRefresh');
-      btn.textContent = '⏳ Memuat...';
+      btn.innerHTML = '⏳';
       btn.disabled = true;
       try {
         db = await callGAS('get_all');
@@ -838,7 +837,7 @@
       } catch (err) {
         alert('Gagal mengambil data dari Google Sheets: ' + err.message);
       } finally {
-        btn.textContent = '🔄 Muat Ulang';
+        btn.innerHTML = '🔄 <span class="hidden sm:inline">Muat Ulang</span>';
         btn.disabled = false;
       }
     }
@@ -910,11 +909,11 @@
       const tbody = document.getElementById('tabelSiswaBody');
       tbody.innerHTML = filtered.map((s, idx) => `
         <tr class="hover:bg-slate-50/80">
-          <td class="px-5 py-3 text-slate-500">${idx + 1}</td>
-          <td class="px-5 py-3 font-mono text-xs">${s.username}</td>
-          <td class="px-5 py-3 font-semibold text-slate-800">${s.nama_lengkap}</td>
-          <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">${s.kelas}</span></td>
-          <td class="px-5 py-3 text-right space-x-2">
+          <td class="px-4 sm:px-5 py-3 text-slate-500">${idx + 1}</td>
+          <td class="px-4 sm:px-5 py-3 font-mono text-xs">${s.username}</td>
+          <td class="px-4 sm:px-5 py-3 font-semibold text-slate-800">${s.nama_lengkap}</td>
+          <td class="px-4 sm:px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">${s.kelas}</span></td>
+          <td class="px-4 sm:px-5 py-3 text-right space-x-2 whitespace-nowrap">
             <button onclick="resetPasswordSiswa('${s.id}', '${s.nama_lengkap}')" class="text-xs font-semibold text-amber-600 hover:underline">Reset PW</button>
             <button onclick="hapusSiswa('${s.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
           </td>
@@ -970,11 +969,11 @@
         const st = mapAbsen[s.id] || 'Belum Absen';
         return `
           <tr>
-            <td class="px-5 py-3 text-slate-500">${idx + 1}</td>
-            <td class="px-5 py-3 font-mono text-xs">${s.username}</td>
-            <td class="px-5 py-3 font-semibold">${s.nama_lengkap}</td>
-            <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100">${st}</span></td>
-            <td class="px-5 py-3 text-right space-x-1">
+            <td class="px-4 sm:px-5 py-3 text-slate-500">${idx + 1}</td>
+            <td class="px-4 sm:px-5 py-3 font-mono text-xs">${s.username}</td>
+            <td class="px-4 sm:px-5 py-3 font-semibold">${s.nama_lengkap}</td>
+            <td class="px-4 sm:px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 whitespace-nowrap">${st}</span></td>
+            <td class="px-4 sm:px-5 py-3 text-right space-x-1 whitespace-nowrap">
               <button onclick="setAbsen('${s.id}', 'Hadir')" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold">Hadir</button>
               <button onclick="setAbsen('${s.id}', 'Izin')" class="px-2.5 py-1 text-xs rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold">Izin</button>
               <button onclick="setAbsen('${s.id}', 'Sakit')" class="px-2.5 py-1 text-xs rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold">Sakit</button>
@@ -1014,7 +1013,6 @@
         return;
       }
 
-      // Mode 7 Hari (Sen - Sab)
       const labels = [];
       const hadirData = [];
       const izinData = [];
@@ -1113,14 +1111,14 @@
     // --- TUGAS & RESET KIRIMAN SISWA ---
     function renderTugas() {
       const list = (db.tugas || []).slice().reverse();
-      document.getElementById('dashTugasList').innerHTML = list.slice(0, 3).map(t => `<div class="p-2.5 bg-slate-50 rounded-xl flex justify-between"><span class="font-semibold text-slate-700">${t.judul}</span><span class="text-xs text-slate-400">${t.deadline}</span></div>`).join('') || 'Belum ada tugas.';
+      document.getElementById('dashTugasList').innerHTML = list.slice(0, 3).map(t => `<div class="p-2.5 bg-slate-50 rounded-xl flex justify-between gap-2"><span class="font-semibold text-slate-700 truncate">${t.judul}</span><span class="text-xs text-slate-400 shrink-0">${t.deadline}</span></div>`).join('') || 'Belum ada tugas.';
 
       document.getElementById('tabelTugasBody').innerHTML = list.map(t => `
         <tr>
-          <td class="px-5 py-3.5 font-semibold text-slate-800">${t.judul}</td>
-          <td class="px-5 py-3.5 text-xs">Kelas ${t.kelas_target}</td>
-          <td class="px-5 py-3.5 text-xs text-slate-500">${t.deadline}</td>
-          <td class="px-5 py-3.5 text-right space-x-2">
+          <td class="px-4 sm:px-5 py-3.5 font-semibold text-slate-800">${t.judul}</td>
+          <td class="px-4 sm:px-5 py-3.5 text-xs whitespace-nowrap">Kelas ${t.kelas_target}</td>
+          <td class="px-4 sm:px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">${t.deadline}</td>
+          <td class="px-4 sm:px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
             <button onclick="lihatKirimanTugas('${t.id}', '${escapeHtml(t.judul)}')" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold">Lihat Kiriman &amp; Nilai</button>
             <button onclick="hapusTugas('${t.id}')" class="text-xs text-rose-500 hover:underline">Hapus</button>
           </td>
@@ -1162,7 +1160,7 @@
           <tr>
             <td class="px-4 py-3 font-semibold">${siswa.nama_lengkap}</td>
             <td class="px-4 py-3 text-xs">${siswa.kelas}</td>
-            <td class="px-4 py-3"><a href="${k.link_atau_file}" target="_blank" class="text-blue-600 underline text-xs font-semibold">Buka File / Drive ↗</a></td>
+            <td class="px-4 py-3"><a href="${k.link_atau_file}" target="_blank" class="text-blue-600 underline text-xs font-semibold whitespace-nowrap">Buka File ↗</a></td>
             <td class="px-4 py-3"><input type="number" id="nilai_${k.id}" value="${k.nilai || ''}" min="0" max="100" class="w-20 px-2 py-1 border rounded-lg text-sm"></td>
             <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
               <button onclick="simpanNilaiTugas('${k.id}')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold">Simpan</button>
@@ -1205,7 +1203,7 @@
       div.innerHTML = `
         <p class="text-xs font-bold text-blue-600">Pertanyaan #${soalCounter}</p>
         <input type="text" placeholder="Tulis pertanyaan..." required class="w-full px-3 py-2 bg-white border rounded-lg text-sm soal-tanya">
-        <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           <input type="text" placeholder="Pilihan A" required class="px-2.5 py-1.5 bg-white border rounded-lg soal-a">
           <input type="text" placeholder="Pilihan B" required class="px-2.5 py-1.5 bg-white border rounded-lg soal-b">
           <input type="text" placeholder="Pilihan C" required class="px-2.5 py-1.5 bg-white border rounded-lg soal-c">
@@ -1256,7 +1254,7 @@
 
     function renderKuis() {
       const list = (db.kuis || []).slice().reverse();
-      document.getElementById('dashKuisList').innerHTML = list.slice(0, 3).map(k => `<div class="p-2.5 bg-slate-50 rounded-xl flex justify-between"><span class="font-semibold text-slate-700">${k.judul}</span><span class="text-xs text-slate-400">${k.durasi_menit} Menit</span></div>`).join('') || 'Belum ada kuis.';
+      document.getElementById('dashKuisList').innerHTML = list.slice(0, 3).map(k => `<div class="p-2.5 bg-slate-50 rounded-xl flex justify-between gap-2"><span class="font-semibold text-slate-700 truncate">${k.judul}</span><span class="text-xs text-slate-400 shrink-0">${k.durasi_menit} Menit</span></div>`).join('') || 'Belum ada kuis.';
 
       document.getElementById('gridKuis').innerHTML = list.map(k => {
         const soalArr = typeof k.soal_json === 'string' ? JSON.parse(k.soal_json || '[]') : (k.soal_json || []);
@@ -1269,10 +1267,10 @@
                 <h3 class="font-bold text-slate-800 mt-2">${k.judul}</h3>
                 <p class="text-xs text-slate-500 mt-1">${soalArr.length} Soal &bull; Durasi ${k.durasi_menit} Menit &bull; Berakhir ${k.tanggal_berakhir}</p>
               </div>
-              <button onclick="hapusKuis('${k.id}')" class="text-xs text-rose-500 hover:underline">Hapus</button>
+              <button onclick="hapusKuis('${k.id}')" class="text-xs text-rose-500 hover:underline shrink-0">Hapus</button>
             </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span class="text-xs text-slate-500">Sudah dikerjakan: <strong class="text-slate-700">${jmlPeserta} siswa</strong></span>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-500">Selesai: <strong class="text-slate-700">${jmlPeserta} siswa</strong></span>
               <button onclick="bukaModalNilaiKuis('${k.id}', '${escapeHtml(k.judul)}')" class="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-semibold">
                 Riwayat &amp; Reset Nilai
               </button>
@@ -1592,7 +1590,7 @@
     function renderKartuLoginKelas() {
       const kelas = document.getElementById('portalKelasSelect').value || '7.1';
       const sekolah = document.getElementById('portalSekolah').value.trim() || 'SMP NEGERI 1 SUKARESMI';
-      const url = document.getElementById('portalUrlInput').value.trim() || 'https://ldbmetoy8-ops.github.io/lms-informatika/';
+      const url = document.getElementById('portalUrlInput').value.trim() || 'https://lms-informatika.github.io/';
       const catatan = document.getElementById('portalCatatan').value.trim();
 
       document.getElementById('btnLblKelas').textContent = kelas;
@@ -1613,10 +1611,10 @@
 
       tbody.innerHTML = siswaKelas.map((s, idx) => `
         <tr class="${idx % 2 === 1 ? 'bg-slate-50/80' : 'bg-white'}">
-          <td class="py-2 px-3 text-center text-slate-500 font-medium">${idx + 1}</td>
-          <td class="py-2 px-3 font-semibold text-slate-800">${s.nama_lengkap}</td>
-          <td class="py-2 px-3 font-mono font-bold text-blue-700">${s.username}</td>
-          <td class="py-2 px-3 font-mono font-bold text-center text-slate-700">${s.password || '123'}</td>
+          <td class="py-2 px-2 sm:px-3 text-center text-slate-500 font-medium">${idx + 1}</td>
+          <td class="py-2 px-2 sm:px-3 font-semibold text-slate-800">${s.nama_lengkap}</td>
+          <td class="py-2 px-2 sm:px-3 font-mono font-bold text-blue-700">${s.username}</td>
+          <td class="py-2 px-2 sm:px-3 font-mono font-bold text-center text-slate-700">${s.password || '123'}</td>
         </tr>
       `).join('');
     }
