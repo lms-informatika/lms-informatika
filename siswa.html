@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Siswa - Mapel Informatika</title>
-  <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -616,7 +616,7 @@
               <div class="page-banner-icon">📖</div>
               <div>
                 <h1 class="page-title">Materi Pembelajaran</h1>
-                <p class="page-sub">Tonton video langsung atau unduh modul PDF Informatika kelas <span id="lblKelasMateri" style="font-weight:700;color:#1d4ed8;"></span></p>
+                <p class="page-sub">Tonton video atau buka modul PDF Informatika kelas <span id="lblKelasMateri" style="font-weight:700;color:#1d4ed8;"></span></p>
               </div>
             </div>
           </div>
@@ -753,13 +753,13 @@
       <form id="formUploadTugas">
         <input type="hidden" id="uploadTugasId">
         <div class="form-group">
-          <label class="form-label">Opsi 1: Unggah File dari Perangkat (Maks 5MB)</label>
-          <input type="file" id="uploadFileInput" class="form-input" style="font-size:12px;">
+          <label class="form-label">Opsi 1: Pilih File / Dokumen / Foto dari Perangkat (Maks 5MB)</label>
+          <input type="file" id="uploadFileInput" accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.zip,.rar,.txt,image/*,application/*" class="form-input" style="font-size:12px;">
         </div>
         <div style="text-align:center;font-size:11px;font-weight:700;color:#94a3b8;margin:12px 0;">— ATAU —</div>
         <div class="form-group">
           <label class="form-label">Opsi 2: Tempel Link Tugas (Google Drive / Docs)</label>
-          <input type="url" id="uploadLinkInput" placeholder="[https://drive.google.com/](https://drive.google.com/)..." class="form-input">
+          <input type="url" id="uploadLinkInput" placeholder="https://drive.google.com/..." class="form-input">
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
           <button type="button" onclick="closeModal('modalUploadTugas')" style="padding:10px 14px;font-size:13px;color:#64748b;font-weight:600;">Batal</button>
@@ -816,14 +816,14 @@
       {
         icon: '📖',
         judul: 'Langkah 2: Membuka Materi Pembelajaran',
-        deskripsi: 'Masuk ke menu <strong>Materi Pembelajaran</strong> untuk menonton video pembelajaran langsung di halaman ini atau mengunduh modul PDF sesuai kelasmu.',
-        tips: 'Tekan tombol Play langsung pada pemutar video di dalam kartu materi untuk mulai menonton.',
+        deskripsi: 'Masuk ke menu <strong>Materi Pembelajaran</strong> untuk menonton video pembelajaran atau membuka modul PDF sesuai kelasmu.',
+        tips: 'Jika video tidak bisa diputar di dalam kotak, klik tombol buka link di bawah kartu untuk membukanya langsung.',
         tabTarget: 'materi'
       },
       {
         icon: '☁️',
         judul: 'Langkah 3: Mengumpulkan Tugas Praktik',
-        deskripsi: 'Buka menu <strong>Pengumpulan Tugas</strong>, pilih tugas yang aktif, lalu klik <strong>"+ Kumpulkan Tugas"</strong>. Kamu bisa langsung memilih file dari HP/laptop (Word, Excel, PDF, foto/gambar, maksimal 5MB) atau menempelkan link Google Drive.',
+        deskripsi: 'Buka menu <strong>Pengumpulan Tugas</strong>, pilih tugas yang aktif, lalu klik <strong>"+ Kumpulkan Tugas"</strong>. Kamu bisa memilih file dokumen/foto dari HP/laptop (maksimal 5MB) atau menempelkan link Google Drive.',
         tips: 'Pastikan file yang dipilih sudah benar sebelum menekan "Kirim Tugas". Jika salah unggah, segera lapor ke Guru agar di-reset.',
         tabTarget: 'tugas'
       },
@@ -1009,12 +1009,12 @@
 
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch && ytMatch[1]) {
-        return `[https://www.youtube.com/embed/$](https://www.youtube.com/embed/$){ytMatch[1]}?rel=0`;
+        return `https://www.youtube.com/embed/${ytMatch[1]}`;
       }
 
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
-        return `[https://drive.google.com/file/d/$](https://drive.google.com/file/d/$){driveMatch[1]}/preview`;
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
       }
 
       return null;
@@ -1136,8 +1136,8 @@
                 <h3 class="materi-title">${m.judul}</h3>
                 <p class="materi-desc">${m.deskripsi || 'Simak materi pembelajaran ini dengan saksama.'}</p>
               </div>
-              <a href="${m.url_file}" target="_blank" class="btn-materi-action ${m.tipe === 'video' ? 'btn-materi-video' : 'btn-materi-pdf'}">
-                <span>${m.tipe === 'video' ? 'Buka di YouTube / Layar Penuh' : 'Buka & Unduh Modul PDF'}</span>
+              <a href="${m.url_file}" target="_blank" rel="noopener noreferrer" class="btn-materi-action ${m.tipe === 'video' ? 'btn-materi-video' : 'btn-materi-pdf'}">
+                <span>${m.tipe === 'video' ? 'Buka Link Video' : 'Buka & Unduh Modul PDF'}</span>
                 <span>↗</span>
               </a>
             </div>
@@ -1180,7 +1180,7 @@
             </div>
             <div>
               ${sub
-                ? `<a href="${sub.link_atau_file}" target="_blank" style="display:inline-block;padding:10px 16px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;border-radius:12px;font-size:12px;font-weight:700;">Lihat File Terkirim ↗</a>`
+                ? `<a href="${sub.link_atau_file}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 16px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;border-radius:12px;font-size:12px;font-weight:700;">Lihat File Terkirim ↗</a>`
                 : `<button onclick="bukaModalUpload('${t.id}', '${String(t.judul).replace(/'/g, "\\'")}')" class="btn-primary">+ Kumpulkan Tugas</button>`
               }
             </div>
@@ -1214,6 +1214,7 @@
           const uploadRes = await callGAS('upload_file', {
             fileName: cleanName,
             mimeType: file.type || 'application/octet-stream',
+            base64: base64Data,
             base64Data
           });
           if (!uploadRes || !uploadRes.url) {
