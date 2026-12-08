@@ -6,6 +6,7 @@
   <title>Dashboard Guru - Mapel Informatika</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -227,12 +228,14 @@
       box-shadow: 0 3px 10px rgba(37,99,235,0.22);
     }
     .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-success {
       background: #059669; color: #fff; font-weight: 700; font-size: 13px;
       padding: 10px 16px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       box-shadow: 0 3px 10px rgba(5,150,105,0.22);
     }
     .btn-success:hover { background: #047857; }
+    .btn-success:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-purple-soft {
       background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe;
       font-weight: 700; font-size: 12px; padding: 9px 13px; border-radius: 11px;
@@ -267,6 +270,21 @@
     th { background: #f8fafc; color: #475569; font-weight: 700; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
     td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
 
+    /* Scan Foto Box */
+    .photo-upload-box {
+      border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 14px;
+      padding: 14px; margin-bottom: 12px; text-align: center;
+    }
+    .photo-preview-img {
+      max-height: 170px; max-width: 100%; border-radius: 10px;
+      margin-top: 10px; border: 1px solid #cbd5e1;
+    }
+    .scan-preview-box {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      max-height: 165px; overflow-y: auto; font-size: 12px;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
@@ -274,9 +292,9 @@
       overflow-y: auto;
     }
     .modal-box {
-      background: #ffffff; border-radius: 22px; width: 100%; max-width: 560px;
+      background: #ffffff; border-radius: 22px; width: 100%; max-width: 580px;
       overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      max-height: 90vh; overflow-y: auto;
+      max-height: 92vh; overflow-y: auto;
     }
     .modal-box-lg { max-width: 760px; }
 
@@ -390,7 +408,7 @@
                 Selamat Datang, <span style="color:#fde68a;" id="heroGuruName">Guru Informatika</span>!
               </h1>
               <p style="font-size:13px;color:#dbeafe;margin-top:8px;max-width:560px;">
-                Kelola absensi harian dari rekapan guru atau agenda kelas, materi video YouTube & PDF, tugas praktik web, nilai P & C, serta ekspor rekap nilai lengkap per kelas ke Excel.
+                Kelola absensi harian langsung dari foto rekapan guru atau agenda kelas, materi video YouTube & PDF, tugas praktik web, nilai P & C, serta ekspor rekap nilai lengkap per kelas ke Excel.
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
@@ -453,18 +471,18 @@
           </div>
         </section>
 
-        <!-- 2. TAB ABSENSI OTOMATIS / CEPAT PER KELAS + 2 SUMBER SCAN FOTO -->
+        <!-- 2. TAB ABSENSI OTOMATIS / CEPAT PER KELAS + SCAN FOTO LANGSUNG -->
         <section id="tab-absensi" class="section-stack hidden">
           <div class="page-banner">
             <div class="page-banner-left">
               <div class="page-banner-icon" style="background:linear-gradient(135deg,#10b981,#059669);">📅</div>
               <div>
                 <h1 class="page-title">Absensi Kelas Otomatis & Scan Foto</h1>
-                <p class="page-sub">Default semua siswa <strong>Hadir (.)</strong> — pilih sumber foto (<strong>Rekapan Pegangan Guru</strong> atau <strong>Catatan / Agenda Kelas</strong>) lalu simpan sekaligus</p>
+                <p class="page-sub">Default semua siswa <strong>Hadir (.)</strong> — kirim foto <strong>Rekapan Pegangan Guru</strong> atau <strong>Catatan / Agenda Kelas</strong> langsung di web</p>
               </div>
             </div>
             <button onclick="bukaModalScanAbsensi('rekapan_guru')" class="btn-purple-soft">
-              📷 Scan Foto Absensi
+              📷 Kirim / Scan Foto Absensi
             </button>
           </div>
 
@@ -562,12 +580,11 @@
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button onclick="openModal('modalScanNilaiPC')" class="btn-purple-soft">📷 Tempel Scan Foto (P & C)</button>
+              <button onclick="openModal('modalScanNilaiPC')" class="btn-purple-soft">📷 Scan Foto Nilai (P & C)</button>
               <button onclick="unduhExcelKelas()" class="btn-success">📥 Unduh Excel Kelas</button>
             </div>
           </div>
 
-          <!-- Pengaturan Filter Kelas & Bobot Nilai -->
           <div class="card-box">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;">
               <div>
@@ -806,11 +823,11 @@
     </div>
   </div>
 
-  <!-- MODAL SCAN FOTO ABSENSI (2 PILIHAN SUMBER: REKAPAN GURU VS AGENDA KELAS) -->
+  <!-- MODAL SCAN FOTO ABSENSI LANGSUNG (2 SUMBER + UPLOAD/KAMERA + PRATINJAU) -->
   <div id="modalScanAbsensi" class="modal-backdrop hidden">
     <div class="modal-box" style="padding:22px;">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">
-        <h3 style="font-weight:800;font-size:16px;">📷 Scan Foto Absensi</h3>
+        <h3 style="font-weight:800;font-size:16px;">📷 Kirim & Scan Foto Absensi Otomatis</h3>
         <button onclick="closeModal('modalScanAbsensi')" style="font-size:18px;color:#64748b;">✕</button>
       </div>
 
@@ -822,11 +839,29 @@
         </select>
       </div>
 
-      <p id="hintSumberScanAbsensi" style="font-size:12px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;padding:10px 12px;border-radius:12px;margin-bottom:10px;">
-        Tempel hasil baca foto rekapan pegangan guru per baris (<code>NISN atau Nama | Hadir / Sakit / Izin / Dispen / Alpa</code>). Siswa lain yang tidak disebut akan otomatis dianggap <strong>Hadir</strong>.
+      <p id="hintSumberScanAbsensi" style="font-size:12px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;padding:10px 12px;border-radius:12px;margin-bottom:12px;">
+        Pilih atau ambil foto <strong>Rekapan Pegangan Guru</strong>. Siswa yang tidak disebut otomatis dianggap <strong>Hadir (.)</strong>.
       </p>
 
-      <textarea id="inputScanAbsensi" rows="7" placeholder="Contoh:&#10;3130788847 | Sakit&#10;3123114035 | Izin&#10;3131421955 | Dispen&#10;3127342314 | Alpa" class="form-input" style="font-family:monospace;font-size:12px;"></textarea>
+      <div class="photo-upload-box">
+        <label for="fileFotoAbsensi" class="btn-primary" style="cursor:pointer;">
+          📸 Pilih / Ambil Foto Absensi
+        </label>
+        <input type="file" id="fileFotoAbsensi" accept="image/*" capture="environment" onchange="prosesFotoAbsensiOtomatis(this)" style="display:none;">
+        <p id="statusScanAbsensi" style="font-size:12px;color:#1d4ed8;font-weight:700;margin-top:8px;">
+          Belum ada foto dipilih — foto akan otomatis dipindai di browser.
+        </p>
+        <img id="previewFotoAbsensi" class="photo-preview-img hidden" alt="Pratinjau Foto Absensi">
+      </div>
+
+      <div id="boxPratinjauScanAbsensi" class="scan-preview-box hidden"></div>
+
+      <details style="margin-top:10px;">
+        <summary style="font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;">
+          ✏️ Lihat / Koreksi Hasil Bacaan Teks (Opsional)
+        </summary>
+        <textarea id="inputScanAbsensi" rows="5" placeholder="Contoh:&#10;3130788847 | Sakit&#10;3123114035 | Izin&#10;3131421955 | Dispen&#10;3127342314 | Alpa" class="form-input" style="font-family:monospace;font-size:12px;margin-top:8px;"></textarea>
+      </details>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button type="button" onclick="closeModal('modalScanAbsensi')" class="btn-secondary">Batal</button>
@@ -835,17 +870,37 @@
     </div>
   </div>
 
-  <!-- MODAL SCAN FOTO NILAI P & C -->
+  <!-- MODAL SCAN FOTO NILAI P & C LANGSUNG -->
   <div id="modalScanNilaiPC" class="modal-backdrop hidden">
     <div class="modal-box" style="padding:22px;">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:12px;">
-        <h3 style="font-weight:800;font-size:16px;">📷 Tempel Hasil Scan Foto Nilai (P & C)</h3>
+        <h3 style="font-weight:800;font-size:16px;">📷 Kirim & Scan Foto Nilai (P & C)</h3>
         <button onclick="closeModal('modalScanNilaiPC')" style="font-size:18px;color:#64748b;">✕</button>
       </div>
       <p style="font-size:12px;color:#64748b;margin-bottom:10px;">
-        Tempel data per baris: <code>NISN atau Nama | P1 | P2 | C</code> (gunakan <code>-</code> jika kolom belum ada nilainya).
+        Pilih atau ambil foto lembar nilai untuk mencocokkan nilai <strong>P1</strong>, <strong>P2</strong>, dan <strong>C</strong> pada kelas yang sedang dipilih.
       </p>
-      <textarea id="inputScanNilaiPC" rows="7" placeholder="Contoh:&#10;0148222550 | 88 | 90 | 85&#10;3135161055 | 85 | - | 84" class="form-input" style="font-family:monospace;font-size:12px;"></textarea>
+
+      <div class="photo-upload-box">
+        <label for="fileFotoNilaiPC" class="btn-primary" style="cursor:pointer;">
+          📸 Pilih / Ambil Foto Lembar Nilai
+        </label>
+        <input type="file" id="fileFotoNilaiPC" accept="image/*" capture="environment" onchange="prosesFotoNilaiPCOtomatis(this)" style="display:none;">
+        <p id="statusScanNilaiPC" style="font-size:12px;color:#1d4ed8;font-weight:700;margin-top:8px;">
+          Belum ada foto dipilih — foto akan otomatis dipindai di browser.
+        </p>
+        <img id="previewFotoNilaiPC" class="photo-preview-img hidden" alt="Pratinjau Foto Nilai">
+      </div>
+
+      <div id="boxPratinjauScanNilaiPC" class="scan-preview-box hidden"></div>
+
+      <details style="margin-top:10px;">
+        <summary style="font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;">
+          ✏️ Lihat / Koreksi Hasil Bacaan Teks (Opsional)
+        </summary>
+        <textarea id="inputScanNilaiPC" rows="5" placeholder="Format per baris: NISN atau Nama | P1 | P2 | C&#10;Contoh: 0148222550 | 88 | 90 | 85" class="form-input" style="font-family:monospace;font-size:12px;margin-top:8px;"></textarea>
+      </details>
+
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
         <button type="button" onclick="closeModal('modalScanNilaiPC')" class="btn-secondary">Batal</button>
         <button type="button" onclick="terapkanScanNilaiPC()" class="btn-primary">Terapkan ke Tabel Nilai</button>
@@ -954,6 +1009,46 @@
       return null;
     }
 
+    // --- HELPER OCR FOTO DI BROWSER ---
+    async function jalankanOCRFoto(file, onProgressText) {
+      if (typeof Tesseract === 'undefined') {
+        throw new Error('Mesin pembaca foto (Tesseract.js) belum termuat. Periksa koneksi internet.');
+      }
+      const worker = await Tesseract.createWorker('eng', 1, {
+        logger: (m) => {
+          if (m.status === 'recognizing text' && typeof onProgressText === 'function') {
+            const pct = Math.round((m.progress || 0) * 100);
+            onProgressText(`Memindai teks foto... ${pct}%`);
+          }
+        }
+      });
+      const ret = await worker.recognize(file);
+      await worker.terminate();
+      return (ret && ret.data && ret.data.text) ? ret.data.text : '';
+    }
+
+    function cocokkanSiswaDariTeks(teksBaris, siswaKelas) {
+      const lower = teksBaris.toLowerCase();
+      // Cek NISN / angka panjang terlebih dahulu
+      const angkaMatches = lower.match(/\b\d{6,15}\b/g) || [];
+      for (const ang of angkaMatches) {
+        const foundNisn = siswaKelas.find(s => String(s.username).trim() === ang);
+        if (foundNisn) return foundNisn;
+      }
+      // Cek kemiripan nama siswa (minimal 2 kata cocok atau nama unik)
+      for (const s of siswaKelas) {
+        const namaBersih = String(s.nama_lengkap || '').toLowerCase().replace(/[^a-z\s]/g, ' ').trim();
+        const kataNama = namaBersih.split(/\s+/).filter(k => k.length >= 3);
+        if (kataNama.length >= 2) {
+          const cocokCount = kataNama.filter(k => new RegExp(`\\b${k}\\b`).test(lower)).length;
+          if (cocokCount >= 2) return s;
+        } else if (kataNama.length === 1 && new RegExp(`\\b${kataNama[0]}\\b`).test(lower)) {
+          return s;
+        }
+      }
+      return null;
+    }
+
     // --- DASHBOARD ---
     function renderDashboardGuru() {
       const siswa = getSiswaList();
@@ -987,7 +1082,7 @@
       }
     }
 
-    // --- ABSENSI CEPAT PER KELAS + 2 SUMBER SCAN FOTO ---
+    // --- ABSENSI CEPAT PER KELAS + SCAN FOTO OTOMATIS ---
     function renderAbsensiMassalKelas() {
       const kelas = document.getElementById('absenKelasSelect').value;
       const tanggal = document.getElementById('absenTanggalInput').value;
@@ -1050,13 +1145,90 @@
     function updateInfoSumberScan() {
       const mode = document.getElementById('sumberScanAbsensi').value;
       const hint = document.getElementById('hintSumberScanAbsensi');
-      const ta = document.getElementById('inputScanAbsensi');
       if (mode === 'agenda_kelas') {
-        hint.innerHTML = 'Mode <strong>Catatan / Agenda Kelas</strong>: tuliskan atau tempel hanya siswa yang <strong>tidak hadir</strong> (<code>Nama atau NISN | Sakit / Izin / Dispen / Alpa</code>). Siswa lainnya otomatis diset <strong>Hadir</strong>.';
-        ta.placeholder = 'Contoh (hanya yang tidak hadir):\nAgis Saputra | Alpa\nDestiana Nur Malasari | Dispen\nM. Arlan Al-Faruq | Sakit';
+        hint.innerHTML = 'Mode <strong>Catatan / Agenda Kelas</strong>: foto cukup memuat siswa yang <strong>tidak hadir</strong> (Sakit, Izin, Dispen, atau Alpa). Siswa lain otomatis dianggap <strong>Hadir</strong>.';
       } else {
-        hint.innerHTML = 'Mode <strong>Rekapan Pegangan Guru</strong>: tempel hasil baca foto lembar absensi per baris (<code>NISN atau Nama | Hadir / Sakit / Izin / Dispen / Alpa</code>). Yang tidak disebut otomatis <strong>Hadir (.)</strong>.';
-        ta.placeholder = 'Contoh:\n3130788847 | Sakit\n3123114035 | Izin\n3131421955 | Dispen\n3127342314 | Alpa';
+        hint.innerHTML = 'Mode <strong>Rekapan Pegangan Guru</strong>: foto lembar presensi dipindai otomatis, dan siswa yang tidak disebut otomatis dianggap <strong>Hadir (.)</strong>.';
+      }
+    }
+
+    function deteksiStatusDariBaris(line) {
+      const l = String(line || '').toLowerCase();
+      if (/\bdispen\b|\bdispensasi\b/.test(l)) return 'Dispen';
+      if (/\bsakit\b|\b\bs\b/.test(l)) return 'Sakit';
+      if (/\bizin\b|\bijin\b|\b\bi\b/.test(l)) return 'Izin';
+      if (/\balpa\b|\balpha\b|\babsen\b|\b\ba\b/.test(l)) return 'Alpa';
+      return 'Hadir';
+    }
+
+    async function prosesFotoAbsensiOtomatis(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const kelas = document.getElementById('absenKelasSelect').value;
+      const siswaKelas = getSiswaList().filter(s => String(s.kelas) === String(kelas));
+      const statusEl = document.getElementById('statusScanAbsensi');
+      const prevImg = document.getElementById('previewFotoAbsensi');
+      const boxPrev = document.getElementById('boxPratinjauScanAbsensi');
+      const taEl = document.getElementById('inputScanAbsensi');
+
+      prevImg.src = URL.createObjectURL(file);
+      prevImg.classList.remove('hidden');
+      boxPrev.classList.remove('hidden');
+      boxPrev.innerHTML = 'Menyiapkan pratinjau hasil pemindaian...';
+
+      try {
+        const rawText = await jalankanOCRFoto(file, (msg) => {
+          statusEl.textContent = msg;
+        });
+
+        const hasilTerdeteksi = [];
+        const barisList = rawText.split('\n').map(b => b.trim()).filter(Boolean);
+
+        barisList.forEach(baris => {
+          const siswaCocok = cocokkanSiswaDariTeks(baris, siswaKelas);
+          if (siswaCocok) {
+            const st = deteksiStatusDariBaris(baris);
+            hasilTerdeteksi.push({
+              id: siswaCocok.id,
+              nisn: siswaCocok.username,
+              nama: siswaCocok.nama_lengkap,
+              status: st
+            });
+          }
+        });
+
+        // Hilangkan duplikat per siswa, utamakan status non-Hadir bila terbaca
+        const mapUnik = {};
+        hasilTerdeteksi.forEach(item => {
+          if (!mapUnik[item.id] || (mapUnik[item.id].status === 'Hadir' && item.status !== 'Hadir')) {
+            mapUnik[item.id] = item;
+          }
+        });
+        const daftarFinal = Object.values(mapUnik);
+
+        taEl.value = daftarFinal.map(d => `${d.nisn} | ${d.status}`).join('\n');
+        statusEl.textContent = `Selesai dipindai: ${daftarFinal.length} siswa cocok di Kelas ${kelas}.`;
+
+        if (daftarFinal.length === 0) {
+          boxPrev.innerHTML = `
+            <p style="color:#b45309;font-weight:700;">Nama/NISN belum terdeteksi otomatis dari foto.</p>
+            <p style="color:#64748b;margin-top:4px;">Anda bisa membuka bagian <em>"Lihat / Koreksi Hasil Bacaan Teks"</em> untuk mengetik/menempelkan daftar secara manual.</p>
+          `;
+        } else {
+          boxPrev.innerHTML = `
+            <p style="font-weight:800;color:#0f172a;margin-bottom:6px;">Pratinjau Hasil Scan (${daftarFinal.length} siswa terdeteksi, sisanya Hadir):</p>
+            ${daftarFinal.map(d => `
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e2e8f0;">
+                <span><strong>${d.nama}</strong> (${d.nisn})</span>
+                <span class="badge badge-blue">${d.status}</span>
+              </div>
+            `).join('')}
+          `;
+        }
+      } catch (err) {
+        statusEl.textContent = 'Gagal memindai foto otomatis.';
+        boxPrev.innerHTML = `<p style="color:#be123c;font-weight:700;">${err.message}</p>`;
       }
     }
 
@@ -1075,9 +1247,8 @@
       const mode = document.getElementById('sumberScanAbsensi').value;
       const siswaKelas = getSiswaList().filter(s => String(s.kelas) === String(kelas));
       const teks = document.getElementById('inputScanAbsensi').value.trim();
-      if (!teks) return alert('Tempelkan hasil scan absensi terlebih dahulu.');
+      if (!teks) return alert('Belum ada data hasil scan yang terdeteksi atau ditempel.');
 
-      // Seluruh siswa kelas diawali Hadir (.), lalu diterapkan perubahan dari foto
       siswaKelas.forEach(s => draftAbsensiKelas[s.id] = 'Hadir');
 
       teks.split('\n').forEach(line => {
@@ -1090,7 +1261,6 @@
         const kunci = parts.slice(0, parts.length - 1).join(' ').toLowerCase();
         const status = normalisasiStatusAbsen(statusRaw);
 
-        // Pada mode agenda kelas, jika tertulis Hadir tetap Hadir; jika tidak hadir terapkan statusnya
         const match = siswaKelas.find(s =>
           String(s.username).toLowerCase() === kunci ||
           String(s.nama_lengkap).toLowerCase().includes(kunci)
@@ -1102,7 +1272,7 @@
 
       drawTabelAbsensiMassal(siswaKelas);
       closeModal('modalScanAbsensi');
-      alert('Hasil scan absensi berhasil diterapkan! Klik "Simpan Absensi Kelas" untuk menyimpan ke Google Sheets.');
+      alert('Hasil scan absensi berhasil diterapkan ke tabel! Klik "Simpan Absensi Kelas" untuk menyimpan ke Google Sheets.');
     }
 
     async function simpanAbsensiMassalKelas() {
@@ -1477,11 +1647,80 @@
       drawTabelRekapNilai(getSiswaList().filter(s => String(s.kelas) === String(kelas)));
     }
 
+    async function prosesFotoNilaiPCOtomatis(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const kelas = document.getElementById('rekapKelasSelect').value;
+      const siswaKelas = getSiswaList().filter(s => String(s.kelas) === String(kelas));
+      const statusEl = document.getElementById('statusScanNilaiPC');
+      const prevImg = document.getElementById('previewFotoNilaiPC');
+      const boxPrev = document.getElementById('boxPratinjauScanNilaiPC');
+      const taEl = document.getElementById('inputScanNilaiPC');
+
+      prevImg.src = URL.createObjectURL(file);
+      prevImg.classList.remove('hidden');
+      boxPrev.classList.remove('hidden');
+      boxPrev.innerHTML = 'Menyiapkan pratinjau hasil pemindaian nilai...';
+
+      try {
+        const rawText = await jalankanOCRFoto(file, (msg) => {
+          statusEl.textContent = msg;
+        });
+
+        const terdeteksi = [];
+        rawText.split('\n').map(b => b.trim()).filter(Boolean).forEach(baris => {
+          const siswaCocok = cocokkanSiswaDariTeks(baris, siswaKelas);
+          if (siswaCocok) {
+            // Ambil angka nilai (0-100), abaikan NISN panjang (>= 6 digit)
+            const semuaAngka = baris.match(/\b\d{1,3}\b/g) || [];
+            const nilaiAngka = semuaAngka
+              .map(Number)
+              .filter(n => n >= 0 && n <= 100 && !String(siswaCocok.username).includes(String(n)));
+
+            if (nilaiAngka.length > 0) {
+              const p1 = nilaiAngka[0] !== undefined ? nilaiAngka[0] : '-';
+              const p2 = nilaiAngka[1] !== undefined ? nilaiAngka[1] : '-';
+              const c  = nilaiAngka[2] !== undefined ? nilaiAngka[2] : '-';
+              terdeteksi.push({
+                nisn: siswaCocok.username,
+                nama: siswaCocok.nama_lengkap,
+                p1, p2, c
+              });
+            }
+          }
+        });
+
+        taEl.value = terdeteksi.map(t => `${t.nisn} | ${t.p1} | ${t.p2} | ${t.c}`).join('\n');
+        statusEl.textContent = `Selesai dipindai: ${terdeteksi.length} siswa cocok di Kelas ${kelas}.`;
+
+        if (terdeteksi.length === 0) {
+          boxPrev.innerHTML = `
+            <p style="color:#b45309;font-weight:700;">Angka nilai belum terdeteksi otomatis dari foto.</p>
+            <p style="color:#64748b;margin-top:4px;">Buka <em>"Lihat / Koreksi Hasil Bacaan Teks"</em> untuk mengetik/menempelkan nilai manual.</p>
+          `;
+        } else {
+          boxPrev.innerHTML = `
+            <p style="font-weight:800;color:#0f172a;margin-bottom:6px;">Pratinjau Hasil Scan Nilai (P1 | P2 | C):</p>
+            ${terdeteksi.map(t => `
+              <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e2e8f0;">
+                <span><strong>${t.nama}</strong></span>
+                <span style="font-family:monospace;font-weight:700;color:#1d4ed8;">P1:${t.p1} | P2:${t.p2} | C:${t.c}</span>
+              </div>
+            `).join('')}
+          `;
+        }
+      } catch (err) {
+        statusEl.textContent = 'Gagal memindai foto nilai.';
+        boxPrev.innerHTML = `<p style="color:#be123c;font-weight:700;">${err.message}</p>`;
+      }
+    }
+
     function terapkanScanNilaiPC() {
       const kelas = document.getElementById('rekapKelasSelect').value;
       const siswaKelas = getSiswaList().filter(s => String(s.kelas) === String(kelas));
       const teks = document.getElementById('inputScanNilaiPC').value.trim();
-      if (!teks) return alert('Tempelkan hasil scan nilai P & C terlebih dahulu.');
+      if (!teks) return alert('Belum ada data nilai yang terdeteksi atau ditempel.');
 
       teks.split('\n').forEach(line => {
         const clean = line.trim();
