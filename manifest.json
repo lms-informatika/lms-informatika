@@ -1,0 +1,22 @@
+{
+  "name": "Portal Informatika - LMS & Admin",
+  "short_name": "Informatika",
+  "description": "Portal Pembelajaran dan Panel Kontrol Guru Mapel Informatika",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1938",
+  "theme_color": "#0b1938",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1c1fY3Lm8lyHpBRrbnAtejsU7PBxxMpQb",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1c1fY3Lm8lyHpBRrbnAtejsU7PBxxMpQb",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
